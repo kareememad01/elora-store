@@ -88,7 +88,7 @@ function ICON(p){return p.category==='Lip gloss'?'💋':p.category==='Highlighte
 function cats(){var out=[],seen={};P.forEach(function(p){if(p.category&&!seen[p.category]){seen[p.category]=1;out.push(p.category)}});return out}
 function card(p,ix){var d=p.old>p.price?Math.round((1-p.price/p.old)*100):0;
  return '<a class="card rv" href="#/p/'+encodeURIComponent(p.id)+'">'+
-  '<div class="im" style="animation-delay:'+(ix*40)+'ms">'+(p.img?'<img loading="lazy" src="'+p.img+'" alt="'+esc(p.name)+'">':'<span class="ph">'+ICON(p)+'</span>')+'</div>'+
+  '<div class="im" style="animation-delay:'+(ix*40)+'ms">'+(p.img?'<img src="'+p.img+'" alt="'+esc(p.name)+'">':'<span class="ph">ELORA</span>')+'</div>'+
   (!p.ok?'<span class="tag">Sold out</span>':(d?'<span class="tag d">-'+d+'%</span>':''))+
   '<h4>'+esc(p.name)+'</h4>'+
   (p.opts.length?'<div class="opt">'+p.opts.length+' options</div>':'')+
@@ -98,7 +98,7 @@ function offersHTML(){if(!offersOn()||!OF.length)return '';
   OF.map(function(o){return '<div class="offer"><span class="ic">'+esc(o.icon)+'</span><div><b>'+esc(o.ar)+'</b><small>'+esc(o.en)+'</small></div></div>'}).join('')+'</div>'}
 function offersOn(){return !!S.offersEnabled}
 function galleryHTML(){var L=GA.filter(function(g){return g.img});if(!L.length)return '';
- return '<section class="look"><h3>Our look</h3><div class="gal">'+L.map(function(g){return '<figure class="rv"><img loading="lazy" src="'+g.img+'" alt="'+esc(g.title||S.name)+'">'+(g.title?'<figcaption>'+esc(g.title)+'</figcaption>':'')+'</figure>'}).join('')+'</div></section>'}
+ return '<section class="look"><h3>Our look</h3><div class="gal">'+L.map(function(g){return '<figure class="rv"><img src="'+g.img+'" alt="'+esc(g.title||S.name)+'">'+(g.title?'<figcaption>'+esc(g.title)+'</figcaption>':'')+'</figure>'}).join('')+'</div></section>'}
 function catOf(it){if(it.c)return it.c;var id=String(it.k).split('|')[0];var p=P.filter(function(x){return String(x.id)===id})[0];return p?p.category:''}
 function calc(){var t=0,gift=0,ship=false;
  cart.forEach(function(i){t+=i.p*i.q});
@@ -128,7 +128,7 @@ function prodPage(id){var p=P.filter(function(x){return String(x.id)===String(id
  if(!p){A.innerHTML='<p class="empty">Product not found</p>';return}
  var sel=p.opts[0]||'',qty=1,d=p.old>p.price?Math.round((1-p.price/p.old)*100):0;
  A.innerHTML='<div class="pg"><div class="crumb"><a href="#/">Home</a> / <a href="#/c/'+encodeURIComponent(p.category)+'">'+esc(p.category)+'</a></div>'+
-  '<div class="im">'+(p.img?'<img src="'+p.img+'" alt="'+esc(p.name)+'">':'<span class="ph">'+ICON(p)+'</span>')+'</div>'+
+  '<div class="im">'+(p.img?'<img src="'+p.img+'" alt="'+esc(p.name)+'">':'<span class="ph">ELORA</span>')+'</div>'+
   '<h1>'+esc(p.name)+'</h1><div class="price">'+money(p.price)+(d?'<s>'+money(p.old)+'</s><span class="d">-'+d+'%</span>':'')+'</div>'+
   '<p>'+esc(p.desc)+'</p><div class="chips" id="ch"></div>'+
   '<div class="qty"><button id="mi">−</button><b id="qn">1</b><button id="pl">+</button></div>'+
