@@ -5,12 +5,12 @@ var A=$('app'),D=window.STORE||{};
 var S={},P=[],BN=[],OF=[],GV=[],cart=[],slideT=null,AC=null,SOUND=true;
 try{SOUND=localStorage.getItem('elora_snd')!=='0'}catch(e){}
 try{cart=JSON.parse(localStorage.getItem('cart')||'[]')||[]}catch(e){cart=[]}
-var DEF={name:'ELORA',tagline:'Made to Glow',whatsapp:'',instagram:'',currency:'ج.م',accent:'#623434',
- shipNote:'سعر الشحن يتحدد عند تأكيد الطلب',offersTitle:'عروض لفترة محدودة',offersBadge:'Limited time',
+var DEF={name:'ELORA',tagline:'Made to Glow',whatsapp:'',instagram:'',currency:'EGP',accent:'#623434',
+ shipNote:'Shipping fee is confirmed when your order is placed, paid on delivery',offersTitle:'Limited time offers',offersBadge:'Limited time',vfNumber:'',vfName:'',
  offersEnabled:true,gloss:'Lip gloss',blusher:'Blusher',highlighter:'Highlighter'};
-var DEFB=[{type:'logo',title:'ELORA',sub:'Made to Glow'},{type:'dots',title:'كولكشن جديد',sub:'ألوان ناعمة تناسب كل يوم'}];
-var DEFG=['القاهرة','الجيزة','الإسكندرية'];
-function money(n){return Number(n).toLocaleString('ar-EG')+' '+S.currency}
+var DEFB=[{type:'logo',title:'ELORA',sub:'Made to Glow'},{type:'dots',title:'New collection',sub:'Soft shades for every day'}];
+var DEFG=['Cairo','Giza','Alexandria'];
+function money(n){return Number(n).toLocaleString('en-US')+' '+S.currency}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function parseCSV(t){var r=[],row=[],c='',q=false,i,ch;for(i=0;i<t.length;i++){ch=t[i];
  if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
@@ -36,8 +36,8 @@ function beep(f1,f2){if(!SOUND)return;try{AC=AC||new (window.AudioContext||windo
  o.start();o.stop(AC.currentTime+.2)}catch(e){}}
 function toast(msg){var t=$('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t)}
  t.textContent=msg;t.className='on';clearTimeout(t._t);t._t=setTimeout(function(){t.className=''},2200)}
-function copyLink(u){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){toast('تم نسخ اللينك ✅')},function(){fbCopy(u)})}else fbCopy(u)}
-function fbCopy(u){var ta=document.createElement('textarea');ta.value=u;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('تم نسخ اللينك ✅')}catch(e){toast(u)}document.body.removeChild(ta)}
+function copyLink(u){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){toast('Link copied')},function(){fbCopy(u)})}else fbCopy(u)}
+function fbCopy(u){var ta=document.createElement('textarea');ta.value=u;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Link copied')}catch(e){toast(u)}document.body.removeChild(ta)}
 function share(title,text,url){if(navigator.share){navigator.share({title:title,text:text,url:url}).catch(function(){})}else{copyLink(url)}}
 function storeUrl(){return location.href.split('#')[0]}
 function prodUrl(id){return storeUrl()+'#/p/'+encodeURIComponent(id)}
@@ -57,7 +57,7 @@ function applyRows(rows){
   rows.forEach(function(r){if(String(r.id||'').toUpperCase()==='OFFERS'){settings.offers_enabled=/^(no|لا|0|false|off)$/i.test(r.available||'yes')?'no':'yes'}else prods.push(r)});
  }
  S=Object.assign({},DEF,D);
- var map={name:'name',tagline:'tagline',whatsapp:'whatsapp',instagram:'instagram',currency:'currency',accent:'accent',ship_note:'shipNote',offers_title:'offersTitle',offers_badge:'offersBadge',gloss:'gloss',blusher:'blusher',highlighter:'highlighter'};
+ var map={name:'name',tagline:'tagline',whatsapp:'whatsapp',instagram:'instagram',currency:'currency',accent:'accent',ship_note:'shipNote',offers_title:'offersTitle',offers_badge:'offersBadge',gloss:'gloss',blusher:'blusher',highlighter:'highlighter',vodafone_number:'vfNumber',vodafone_name:'vfName'};
  Object.keys(settings).forEach(function(k){var t=map[k];if(t&&settings[k]!=='')S[t]=settings[k]});
  if(settings.offers_enabled!==undefined)S.offersEnabled=!/^(no|لا|0|false|off)$/i.test(settings.offers_enabled);
  else if(D.offers&&D.offers.enabled!==undefined)S.offersEnabled=!!D.offers.enabled;
@@ -78,7 +78,7 @@ function boot(){
  $('foot').textContent='© '+S.name+' · '+S.tagline;
  if(S.instagram){$('ig').hidden=false;$('ig').href=S.instagram}
  $('wa').href='https://wa.me/'+S.whatsapp;
- $('dnav').innerHTML='<a href="#/">الرئيسية</a>'+cats().map(function(c){return '<a href="#/c/'+encodeURIComponent(c)+'">'+esc(c)+'</a>'}).join('')+'<a href="#/cart">السلة</a>'+cats().map(function(c){return ''}).join('')+'<a href="#" id="shr">مشاركة المتجر</a>';
+ $('dnav').innerHTML='<a href="#/">Home</a>'+cats().map(function(c){return '<a href="#/c/'+encodeURIComponent(c)+'">'+esc(c)+'</a>'}).join('')+'<a href="#/cart">Cart</a>'+cats().map(function(c){return ''}).join('')+'<a href="#" id="shr">Share store</a>';
  var sh=$('shr');if(sh)sh.onclick=function(e){e.preventDefault();share(S.name,S.tagline+' — '+S.name,storeUrl())};
  route()}
 function ICON(p){return p.category==='Lip gloss'?'💋':p.category==='Highlighter'?'✨':p.category==='Blusher'?'🌸':'💄'}
@@ -86,9 +86,9 @@ function cats(){var out=[],seen={};P.forEach(function(p){if(p.category&&!seen[p.
 function card(p,ix){var d=p.old>p.price?Math.round((1-p.price/p.old)*100):0;
  return '<a class="card rv" href="#/p/'+encodeURIComponent(p.id)+'">'+
   '<div class="im" style="animation-delay:'+(ix*40)+'ms">'+(p.img?'<img loading="lazy" src="'+p.img+'" alt="'+esc(p.name)+'">':'<span class="ph">'+ICON(p)+'</span>')+'</div>'+
-  (!p.ok?'<span class="tag">خلصت</span>':(d?'<span class="tag d">-'+d+'%</span>':''))+
+  (!p.ok?'<span class="tag">Sold out</span>':(d?'<span class="tag d">-'+d+'%</span>':''))+
   '<h4>'+esc(p.name)+'</h4>'+
-  (p.opts.length?'<div class="opt">'+p.opts.length+' اختيارات</div>':'')+
+  (p.opts.length?'<div class="opt">'+p.opts.length+' options</div>':'')+
   '<div class="price">'+money(p.price)+(d?'<s>'+money(p.old)+'</s>':'')+'</div></a>'}
 function offersHTML(){if(!offersOn()||!OF.length)return '';
  return '<div class="offers rv"><h3>'+esc(S.offersTitle)+'<span>'+esc(S.offersBadge)+'</span></h3>'+
@@ -106,36 +106,36 @@ var tm;
 function home(){
  var q=$('q').value.trim().toLowerCase();
  if(q){var L=P.filter(function(p){return (p.name+' '+p.desc+' '+p.category).toLowerCase().indexOf(q)>=0});
-  A.innerHTML='<section><h3>نتائج البحث</h3>'+(L.length?'<div class="grid">'+L.map(card).join('')+'</div>':'<p class="empty">مفيش منتجات مطابقة</p>')+'</section>';reveal();return}
- var shop='<a class="btn" href="#/c/'+encodeURIComponent(cats()[0]||'')+'">تسوقي الآن</a>';
+  A.innerHTML='<section><h3>Search results</h3>'+(L.length?'<div class="grid">'+L.map(card).join('')+'</div>':'<p class="empty">No matching products</p>')+'</section>';reveal();return}
+ var shop='<a class="btn" href="#/c/'+encodeURIComponent(cats()[0]||'')+'">Shop now</a>';
  A.innerHTML=(BN.length?'<div class="hero">'+BN.map(function(b,i){
    if(b.type==='logo')return '<div class="slide lg'+(i?'':' on')+'"><div class="logo"><b>'+esc(S.name)+'</b><i>'+esc(S.tagline)+'</i></div>'+shop+'</div>';
    return '<div class="slide d'+(i?'':' on')+'"'+(b.img?' style="background-image:url('+b.img+')"':'')+'><div class="box"><h2>'+esc(b.title||'')+'</h2><p>'+esc(b.sub||'')+'</p>'+shop+'</div></div>'}).join('')+
    '<div class="dots">'+BN.map(function(b,i){return '<i class="'+(i?'':'on')+'"></i>'}).join('')+'</div></div>':'')+
   offersHTML()+cats().map(function(c){var L=P.filter(function(p){return p.category===c});
-   return '<section><h3>'+esc(c)+'<a href="#/c/'+encodeURIComponent(c)+'">عرض الكل</a></h3><div class="grid">'+L.slice(0,4).map(card).join('')+'</div></section>'}).join('');
+   return '<section><h3>'+esc(c)+'<a href="#/c/'+encodeURIComponent(c)+'">View all</a></h3><div class="grid">'+L.slice(0,4).map(card).join('')+'</div></section>'}).join('');
  clearInterval(tm);var n=0,s=A.querySelectorAll('.slide'),d=A.querySelectorAll('.dots i');
  if(s.length>1)tm=setInterval(function(){s[n].classList.remove('on');d[n].classList.remove('on');n=(n+1)%s.length;s[n].classList.add('on');d[n].classList.add('on')},4000);
  reveal()}
 function catPage(c){var L=P.filter(function(p){return p.category===c});
- A.innerHTML='<section><div class="crumb"><a href="#/">الرئيسية</a> / '+esc(c)+'</div><h3>'+esc(c)+'</h3>'+(L.length?'<div class="grid">'+L.map(card).join('')+'</div>':'<p class="empty">مفيش منتجات</p>')+'</section>';reveal()}
+ A.innerHTML='<section><div class="crumb"><a href="#/">Home</a> / '+esc(c)+'</div><h3>'+esc(c)+'</h3>'+(L.length?'<div class="grid">'+L.map(card).join('')+'</div>':'<p class="empty">No products yet</p>')+'</section>';reveal()}
 function prodPage(id){var p=P.filter(function(x){return String(x.id)===String(id)})[0];
- if(!p){A.innerHTML='<p class="empty">المنتج مش موجود</p>';return}
+ if(!p){A.innerHTML='<p class="empty">Product not found</p>';return}
  var sel=p.opts[0]||'',qty=1,d=p.old>p.price?Math.round((1-p.price/p.old)*100):0;
- A.innerHTML='<div class="pg"><div class="crumb"><a href="#/">الرئيسية</a> / <a href="#/c/'+encodeURIComponent(p.category)+'">'+esc(p.category)+'</a></div>'+
+ A.innerHTML='<div class="pg"><div class="crumb"><a href="#/">Home</a> / <a href="#/c/'+encodeURIComponent(p.category)+'">'+esc(p.category)+'</a></div>'+
   '<div class="im">'+(p.img?'<img src="'+p.img+'" alt="'+esc(p.name)+'">':'<span class="ph">'+ICON(p)+'</span>')+'</div>'+
   '<h1>'+esc(p.name)+'</h1><div class="price">'+money(p.price)+(d?'<s>'+money(p.old)+'</s><span class="d">-'+d+'%</span>':'')+'</div>'+
   '<p>'+esc(p.desc)+'</p><div class="chips" id="ch"></div>'+
   '<div class="qty"><button id="mi">−</button><b id="qn">1</b><button id="pl">+</button></div>'+
-  '<button class="main" id="add"'+(p.ok?'':' disabled')+'>'+(p.ok?'أضف للسلة':'غير متاح حالياً')+'</button>'+
-  '<button class="sharebtn" id="shr2">🔗 شاركي المنتج</button></div>';
+  '<button class="main" id="add"'+(p.ok?'':' disabled')+'>'+(p.ok?'Add to cart':'Sold out')+'</button>'+
+  '<button class="sharebtn" id="shr2">🔗 Share product</button></div>';
  var ch=$('ch');p.opts.forEach(function(o){var b=document.createElement('button');b.textContent=o;if(o===sel)b.className='on';
   b.onclick=function(){sel=o;Array.prototype.forEach.call(ch.children,function(x){x.className=x===b?'on':''});beep(520,0)};ch.appendChild(b)});
  $('mi').onclick=function(){qty=Math.max(1,qty-1);$('qn').textContent=qty};
  $('pl').onclick=function(){qty++;$('qn').textContent=qty};
  $('add').onclick=function(){var k=p.id+'|'+sel,e=cart.filter(function(i){return i.k===k})[0];
   if(e)e.q+=qty;else cart.push({k:k,n:p.name,o:sel,p:p.price,q:qty,c:p.category});
-  save();beep(660,880);toast('اتضاف للسلة ✅');setTimeout(function(){location.hash='#/cart'},180)};
+  save();beep(660,880);toast('Added to cart');setTimeout(function(){location.hash='#/cart'},180)};
  $('shr2').onclick=function(){share(p.name,p.name+' — '+S.name,prodUrl(p.id))};
  reveal()}
 function save(){try{localStorage.setItem('cart',JSON.stringify(cart))}catch(e){}
@@ -144,28 +144,30 @@ function cartPage(){
  function draw(){
   var cc=calc();
   var items=cart.map(function(i,ix){return '<div class="row"><span>'+esc(i.n)+(i.o?' ('+esc(i.o)+')':'')+'<br><small>'+money(i.p)+'</small></span><span><button data-i="'+ix+'" data-d="-1">−</button> <b>'+i.q+'</b> <button data-i="'+ix+'" data-d="1">+</button></span></div>'}).join('');
-  A.innerHTML='<section><h3>سلتك</h3>'+(cart.length?
+  A.innerHTML='<section><h3>Your cart</h3>'+(cart.length?
    items+
-   (cc.gift?'<div class="perk">🎁 هايلايتر هدية: -'+money(cc.gift)+'</div>':'')+
-   (cc.ship?'<div class="perk">🚚 الشحن مجاناً</div>':'')+
-   (offersOn()&&!cc.ship?'<div class="perk hint">أضيفي ليب جلوس + بلاشر + هايلايتر واستفيدي بالشحن المجاني 🚚</div>':'')+
-   '<div class="total"><span>الإجمالي</span><span>'+money(cc.total)+'</span></div>'+
+   (cc.gift?'<div class="perk">🎁 Free highlighter gift: -'+money(cc.gift)+'</div>':'')+
+   (cc.ship?'<div class="perk">🚚 Free shipping</div>':'')+
+   (offersOn()&&!cc.ship?'<div class="perk hint">Add lip gloss + blusher + highlighter to get free shipping 🚚</div>':'')+
+   '<div class="total"><span>Total</span><span>'+money(cc.total)+'</span></div>'+
    '<div class="shipnote">'+esc(S.shipNote)+'</div>'+
-   '<div class="f"><input id="cn" placeholder="الاسم"><input id="cph" type="tel" placeholder="رقم الموبايل">'+
-   '<select id="cg"><option value="">اختاري المحافظة</option>'+GV.map(function(g){return '<option>'+esc(g)+'</option>'}).join('')+'</select>'+
-   '<input id="ca" placeholder="العنوان بالتفصيل"><input id="cno" placeholder="ملاحظات (اختياري)"></div>'+
-   '<button class="main" id="send">إرسال الطلب على واتساب</button>'
-   :'<p class="empty">السلة فاضية</p><a class="btn" href="#/">كملي تسوق</a>')+'</section>';
+   '<div class="paybox"><b>Payment: Vodafone Cash</b><span>Pay the order amount by Vodafone Cash to <b dir="ltr">'+esc(S.vfNumber)+'</b>'+(S.vfName?' — '+esc(S.vfName):'')+'. Shipping is paid on delivery.</span></div>'+
+   '<div class="f"><input id="cn" placeholder="Full name"><input id="cph" type="tel" placeholder="Mobile number">'+
+   '<select id="cg"><option value="">Select governorate</option>'+GV.map(function(g){return '<option>'+esc(g)+'</option>'}).join('')+'</select>'+
+   '<input id="ca" placeholder="Full address"><input id="cno" placeholder="Notes (optional)"></div>'+
+   '<button class="main" id="send">Send order on WhatsApp</button>'
+   :'<p class="empty">Your cart is empty</p><a class="btn" href="#/">Continue shopping</a>')+'</section>';
   Array.prototype.forEach.call(A.querySelectorAll('[data-i]'),function(b){b.onclick=function(){
    var i=cart[+b.dataset.i];i.q+=+b.dataset.d;if(i.q<1)cart.splice(+b.dataset.i,1);save();beep(480,0);draw()}});
   var s=$('send');if(s)s.onclick=function(){
-   if(!$('cn').value.trim()||!$('cph').value.trim()||!$('cg').value||!$('ca').value.trim()){toast('اكتبي الاسم والموبايل والمحافظة والعنوان');return}
-   var cc2=calc(),m='طلب جديد من '+S.name+'\n\n';
-   cart.forEach(function(i){m+='- '+i.n+(i.o?' ('+i.o+')':'')+' × '+i.q+' = '+money(i.p*i.q)+'\n'});
-   if(cc2.gift)m+='هدية: هايلايتر مجاناً (-'+money(cc2.gift)+')\n';
-   if(cc2.ship)m+='الشحن: مجاناً\n';else m+='الشحن: '+S.shipNote+'\n';
-   m+='\nالإجمالي: '+money(cc2.total)+'\nالاسم: '+$('cn').value+'\nالموبايل: '+$('cph').value+'\nالمحافظة: '+$('cg').value+'\nالعنوان: '+$('ca').value;
-   if($('cno').value)m+='\nملاحظات: '+$('cno').value;
+   if(!$('cn').value.trim()||!$('cph').value.trim()||!$('cg').value||!$('ca').value.trim()){toast('Please enter name, mobile, governorate and address');return}
+   var cc2=calc(),m='New order from '+S.name+'\n\n';
+   cart.forEach(function(i){m+='- '+i.n+(i.o?' ('+i.o+')':'')+' x '+i.q+' = '+money(i.p*i.q)+'\n'});
+   if(cc2.gift)m+='Gift: free highlighter (-'+money(cc2.gift)+')\n';
+   if(cc2.ship)m+='Shipping: free\n';else m+='Shipping: '+S.shipNote+'\n';
+   m+='\nTotal: '+money(cc2.total)+'\nName: '+$('cn').value+'\nMobile: '+$('cph').value+'\nGovernorate: '+$('cg').value+'\nAddress: '+$('ca').value;
+   if($('cno').value)m+='\nNotes: '+$('cno').value;
+   if(S.vfNumber)m+='\nPayment: Vodafone Cash to '+S.vfNumber+(S.vfName?' ('+S.vfName+')':'');
    beep(700,900);window.open('https://wa.me/'+S.whatsapp+'?text='+encodeURIComponent(m),'_blank')}
   reveal()}
  draw()}
@@ -178,7 +180,7 @@ function load(){var url=S.sheetCsvUrl||(D.sheetCsvUrl||'');
  var first=url?fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}):Promise.reject();
  first.catch(function(){return fetch('products.csv',{cache:'no-store'}).then(function(r){return r.text()})})
  .then(function(txt){return applyRows(parseCSV(txt))}).then(function(){boot();save()})
- .catch(function(){A.innerHTML='<p class="empty">مش قادرين نحمّل المنتجات. جرّبي تحديث الصفحة.</p>'})}
+ .catch(function(){A.innerHTML='<p class="empty">Could not load products. Please refresh the page.</p>'})}
 $('menuBtn').onclick=function(){$('drawer').hidden=false};
 $('drawer').onclick=function(e){if(e.target.id==='drawer')$('drawer').hidden=true};
 $('searchBtn').onclick=function(){var b=$('sbar');b.hidden=!b.hidden;if(!b.hidden)$('q').focus()};
