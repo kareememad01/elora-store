@@ -81,6 +81,8 @@ function boot(){
  document.documentElement.style.setProperty('--a',S.accent);
  document.title=S.name;$('name').textContent=S.name;$('dn').textContent=S.name;
  $('foot').textContent='© '+S.name+' · '+S.tagline;
+ if($('dtag'))$('dtag').textContent=S.tagline;
+ if($('dclose'))$('dclose').onclick=function(){$('drawer').hidden=true};
  if(S.instagram){$('ig').hidden=false;$('ig').href=S.instagram}
  $('wa').href='https://wa.me/'+S.whatsapp;
  $('dnav').innerHTML='<a href="#/">Home</a>'+cats().map(function(c){return '<a href="#/c/'+encodeURIComponent(c)+'">'+esc(c)+'</a>'}).join('')+'<a href="#/cart">Cart</a>'+cats().map(function(c){return ''}).join('')+'<a href="#" id="shr">Share store</a>';
@@ -129,20 +131,28 @@ function catPage(c){var L=P.filter(function(p){return p.category===c});
 function prodPage(id){var p=P.filter(function(x){return String(x.id)===String(id)})[0];
  if(!p){A.innerHTML='<p class="empty">Product not found</p>';return}
  var sel=p.opts[0]||'',qty=1,d=p.old>p.price?Math.round((1-p.price/p.old)*100):0;
+ var looks=GA.filter(function(g){return g.img}).map(function(g){return g.img});
+ var shots=[p.img].concat(looks).filter(Boolean).slice(0,4);
  A.innerHTML='<div class="pg"><div class="crumb"><a href="#/">Home</a> / <a href="#/c/'+encodeURIComponent(p.category)+'">'+esc(p.category)+'</a></div>'+
-  '<div class="im">'+(p.img?'<img src="'+p.img+'" alt="'+esc(p.name)+'">':'<span class="ph">ELORA</span>')+'</div>'+
+  '<div class="pgwrap"><div class="pgmain">'+(p.img?'<img src="'+p.img+'" alt="'+esc(p.name)+'">':'<span class="ph">ELORA</span>')+'</div>'+
+  (shots.length>1?'<div class="thumbs">'+shots.map(function(u,i){return '<button data-src="'+u+'" class="'+(i?'':'on')+'"><img src="'+u+'" alt=""></button>'}).join('')+'</div>':'')+'</div>'+
   '<h1>'+esc(p.name)+'</h1><div class="price">'+money(p.price)+(d?'<s>'+money(p.old)+'</s><span class="d">-'+d+'%</span>':'')+'</div>'+
   '<p>'+esc(p.desc)+'</p><div class="chips" id="ch"></div>'+
   '<div class="qty"><button id="mi">−</button><b id="qn">1</b><button id="pl">+</button></div>'+
   '<button class="main" id="add"'+(p.ok?'':' disabled')+'>'+(p.ok?'Add to cart':'Sold out')+'</button>'+
-  '<button class="sharebtn" id="shr2">🔗 Share product</button></div>';
+  '<button class="sharebtn" id="shr2">Share product</button></div>'+
+  '<div class="sticky"><div><b>'+esc(p.name)+'</b><span>'+money(p.price)+'</span></div><button id="add2"'+(p.ok?'':' disabled')+'>'+(p.ok?'Add to cart':'Sold out')+'</button></div>';
  var ch=$('ch');p.opts.forEach(function(o){var b=document.createElement('button');b.textContent=o;if(o===sel)b.className='on';
   b.onclick=function(){sel=o;Array.prototype.forEach.call(ch.children,function(x){x.className=x===b?'on':''});beep(520,0)};ch.appendChild(b)});
+ Array.prototype.forEach.call(A.querySelectorAll('.thumbs button'),function(t){t.onclick=function(){
+   Array.prototype.forEach.call(A.querySelectorAll('.thumbs button'),function(x){x.className=''});
+   t.className='on';A.querySelector('.pgmain img').src=t.dataset.src}});
  $('mi').onclick=function(){qty=Math.max(1,qty-1);$('qn').textContent=qty};
  $('pl').onclick=function(){qty++;$('qn').textContent=qty};
- $('add').onclick=function(){var k=p.id+'|'+sel,e=cart.filter(function(i){return i.k===k})[0];
+ function add(){var k=p.id+'|'+sel,e=cart.filter(function(i){return i.k===k})[0];
   if(e)e.q+=qty;else cart.push({k:k,n:p.name,o:sel,p:p.price,q:qty,c:p.category});
-  save();beep(660,880);toast('Added to cart');setTimeout(function(){location.hash='#/cart'},180)};
+  save();beep(660,880);toast('Added to cart');setTimeout(function(){location.hash='#/cart'},180)}
+ $('add').onclick=add; if($('add2'))$('add2').onclick=add;
  $('shr2').onclick=function(){share(p.name,p.name+' — '+S.name,prodUrl(p.id))};
  reveal()}
 function save(){try{localStorage.setItem('cart',JSON.stringify(cart))}catch(e){}
@@ -178,7 +188,7 @@ function cartPage(){
    beep(700,900);window.open('https://wa.me/'+S.whatsapp+'?text='+encodeURIComponent(m),'_blank')}
   reveal()}
  draw()}
-function route(){clearInterval(tm);$('drawer').hidden=true;
+function route(){clearInterval(tm);$('drawer').hidden=true;document.body.classList.toggle('onprod',/^#\/p\//.test(location.hash));
  var h=location.hash.slice(2).split('/'),a=h[0],v=decodeURIComponent(h.slice(1).join('/')||'');
  A.classList.remove('pagein');void A.offsetWidth;A.classList.add('pagein');
  if(a==='c')catPage(v);else if(a==='p')prodPage(v);else if(a==='cart')cartPage();else home();
