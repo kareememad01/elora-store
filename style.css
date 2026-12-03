@@ -54,3 +54,12 @@ section h3 a{font-size:13px;color:var(--a);text-decoration:underline;font-weight
 footer{text-align:center;color:var(--p);padding:22px;font-size:13px;background:var(--a);margin-top:10px}.fdots{height:36px}
 #wa{position:fixed;bottom:18px;left:18px;width:56px;height:56px;border-radius:50%;background:var(--a);color:var(--p);border:2px solid var(--p);font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px #0003;z-index:9}
 @media(min-width:700px){#app{max-width:900px;margin:auto}.grid{grid-template-columns:repeat(4,1fr)}}
+
+.offers{margin:14px 12px 0;border:2px dashed var(--a);border-radius:10px;background:#fff5f8;padding:12px}
+.offers h3{margin:0 0 8px;font-size:17px;color:var(--a);display:flex;justify-content:space-between;align-items:center}
+.offers h3 span{background:var(--a);color:var(--p);font-size:11px;padding:2px 8px;border-radius:20px;font-weight:400}
+.offer{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #f0d5dd}
+.offer:first-of-type{border-top:0}
+.offer .ic{font-size:24px}.offer b{display:block;font-weight:500}.offer small{color:var(--m);direction:ltr;display:block;text-align:right}
+.perk{color:#1a7f4b;font-size:13px;padding:4px 0}
+.ph{font-size:48px}
