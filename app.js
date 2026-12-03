@@ -57,7 +57,7 @@ function parseRule(v){
  if(v==='gift_highlighter')return {legacy:'gift',buy:[],gift:'',ship:false,total:0,off:0};
  if(v==='free_shipping')return {legacy:'ship',buy:[],gift:'',ship:false,total:0,off:0};
  var r={buy:[],gift:'',ship:false,total:0,off:0};
- v.split(/\s+/).forEach(function(tok){var m=tok.split(':'),k=(m[0]||'').toLowerCase(),val=m.slice(1).join(':').trim();
+ v.split(/\s+(?=(?:buy|gift|ship|total|min|off|discount)\s*:)/i).forEach(function(tok){var m=tok.split(':'),k=(m[0]||'').toLowerCase(),val=m.slice(1).join(':').trim();
   if(k==='buy')r.buy=val.split(/[+,]/).map(function(x){return x.trim()}).filter(Boolean);
   else if(k==='gift')r.gift=val;
   else if(k==='ship')r.ship=/^(free|yes|1|on|مجان)/i.test(val)||val==='';
