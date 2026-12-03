@@ -2,7 +2,7 @@
 'use strict';
 var $=function(i){return document.getElementById(i)};
 var A=$('app'),D=window.STORE||{};
-var S={},P=[],BN=[],OF=[],GV=[],cart=[],slideT=null,AC=null,SOUND=true;
+var S={},P=[],BN=[],OF=[],GV=[],GA=[],cart=[],slideT=null,AC=null,SOUND=true;
 try{SOUND=localStorage.getItem('elora_snd')!=='0'}catch(e){}
 try{cart=JSON.parse(localStorage.getItem('cart')||'[]')||[]}catch(e){cart=[]}
 var DEF={name:'ELORA',tagline:'Made to Glow',whatsapp:'',instagram:'',currency:'EGP',accent:'#623434',
@@ -46,11 +46,12 @@ function reveal(){var els=A.querySelectorAll('.rv');if(!('IntersectionObserver' 
  els.forEach(function(e,i){e.style.transitionDelay=(Math.min(i,6)*45)+'ms';io.observe(e)})}
 function applyRows(rows){
  var has=rows.length&&('type' in rows[0])&&rows.some(function(r){return r.type});
- var settings={},banners=[],offers=[],govs=[],prods=[];
+ var settings={},banners=[],offers=[],govs=[],prods=[],gallery=[];
  if(has){rows.forEach(function(r){var t=(r.type||'').toLowerCase();
   if(t==='setting'){settings[(r.id||'').toLowerCase()]=r.value}
   else if(t==='banner'){banners.push({type:(r.value||'dots').toLowerCase(),title:r.title||r.name,sub:r.description,image:r.image,ok:!/^(no|لا|0|false)$/i.test(r.available||'yes'),id:r.id})}
   else if(t==='offer'){offers.push({icon:r.image||'🎁',ar:r.title||r.name,en:r.description,rule:(r.value||'').toLowerCase(),ok:!/^(no|لا|0|false)$/i.test(r.available||'yes'),id:r.id})}
+  else if(t==='gallery'){gallery.push({title:r.title||'',image:r.image,ok:!/^(no|لا|0|false)$/i.test(r.available||'yes')})}
   else if(t==='governorate'||t==='gov'){if(!/^(no|لا|0|false)$/i.test(r.available||'yes'))govs.push(r.title||r.name)}
   else if(t==='product'||t===''){if(r.title||r.name)prods.push(r)}
  })} else {
@@ -62,6 +63,7 @@ function applyRows(rows){
  if(settings.offers_enabled!==undefined)S.offersEnabled=!/^(no|لا|0|false|off)$/i.test(settings.offers_enabled);
  else if(D.offers&&D.offers.enabled!==undefined)S.offersEnabled=!!D.offers.enabled;
  BN=banners.length?banners.filter(function(b){return b.ok}):DEFB;
+ GA=gallery.filter(function(g){return g.ok&&g.image});
  OF=offers.filter(function(o){return o.ok});
  GV=govs.length?govs:(D.governorates||DEFG);
  P=prods.map(function(p){return {id:p.id,name:p.title||p.name||'',category:p.category||'',price:+p.price||0,
@@ -70,7 +72,8 @@ function applyRows(rows){
   ok:!/^(no|لا|0|false)$/i.test(p.available||'yes')}}).filter(function(p){return p.name&&p.price>0});
  return Promise.all([].concat(
   P.map(function(p){return resolveImg(p.image).then(function(u){p.img=u})}),
-  BN.map(function(b){return resolveImg(b.image).then(function(u){b.img=u})})
+  BN.map(function(b){return resolveImg(b.image).then(function(u){b.img=u})}),
+  GA.map(function(g){return resolveImg(g.image).then(function(u){g.img=u})})
  ))}
 function boot(){
  document.documentElement.style.setProperty('--a',S.accent);
@@ -94,6 +97,8 @@ function offersHTML(){if(!offersOn()||!OF.length)return '';
  return '<div class="offers rv"><h3>'+esc(S.offersTitle)+'<span>'+esc(S.offersBadge)+'</span></h3>'+
   OF.map(function(o){return '<div class="offer"><span class="ic">'+esc(o.icon)+'</span><div><b>'+esc(o.ar)+'</b><small>'+esc(o.en)+'</small></div></div>'}).join('')+'</div>'}
 function offersOn(){return !!S.offersEnabled}
+function galleryHTML(){var L=GA.filter(function(g){return g.img});if(!L.length)return '';
+ return '<section class="look"><h3>Our look</h3><div class="gal">'+L.map(function(g){return '<figure class="rv"><img loading="lazy" src="'+g.img+'" alt="'+esc(g.title||S.name)+'">'+(g.title?'<figcaption>'+esc(g.title)+'</figcaption>':'')+'</figure>'}).join('')+'</div></section>'}
 function catOf(it){if(it.c)return it.c;var id=String(it.k).split('|')[0];var p=P.filter(function(x){return String(x.id)===id})[0];return p?p.category:''}
 function calc(){var t=0,gift=0,ship=false;
  cart.forEach(function(i){t+=i.p*i.q});
@@ -112,7 +117,7 @@ function home(){
    if(b.type==='logo')return '<div class="slide lg'+(i?'':' on')+'"><div class="logo"><b>'+esc(S.name)+'</b><i>'+esc(S.tagline)+'</i></div>'+shop+'</div>';
    return '<div class="slide d'+(i?'':' on')+'"'+(b.img?' style="background-image:url('+b.img+')"':'')+'><div class="box"><h2>'+esc(b.title||'')+'</h2><p>'+esc(b.sub||'')+'</p>'+shop+'</div></div>'}).join('')+
    '<div class="dots">'+BN.map(function(b,i){return '<i class="'+(i?'':'on')+'"></i>'}).join('')+'</div></div>':'')+
-  offersHTML()+cats().map(function(c){var L=P.filter(function(p){return p.category===c});
+  offersHTML()+galleryHTML()+cats().map(function(c){var L=P.filter(function(p){return p.category===c});
    return '<section><h3>'+esc(c)+'<a href="#/c/'+encodeURIComponent(c)+'">View all</a></h3><div class="grid">'+L.slice(0,4).map(card).join('')+'</div></section>'}).join('');
  clearInterval(tm);var n=0,s=A.querySelectorAll('.slide'),d=A.querySelectorAll('.dots i');
  if(s.length>1)tm=setInterval(function(){s[n].classList.remove('on');d[n].classList.remove('on');n=(n+1)%s.length;s[n].classList.add('on');d[n].classList.add('on')},4000);
