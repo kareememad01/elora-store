@@ -3,44 +3,46 @@ setting,name,,,,,,,,,ELORA
 setting,tagline,,,,,,,,,Made to Glow
 setting,whatsapp,,,,,,,,,201013437247
 setting,instagram,,,,,,,,,https://www.instagram.com/elorra_store
-setting,currency,,,,,,,,,ج.م
+setting,currency,,,,,,,,,EGP
 setting,accent,,,,,,,,,#623434
-setting,ship_note,,,,,,,,,سعر الشحن يتحدد عند تأكيد الطلب
-setting,offers_title,,,,,,,,,عروض لفترة محدودة
+setting,ship_note,,,,,,,,,"Shipping fee is confirmed when your order is placed, paid on delivery"
+setting,offers_title,,,,,,,,,Limited time offers
 setting,offers_badge,,,,,,,,,Limited time
 setting,offers_enabled,,,,,,,,,yes
+setting,vodafone_number,,,,,,,,,01013437247
+setting,vodafone_name,,,,,,,,,Lamia
 banner,1,ELORA,,,,,,,yes,logo
-banner,2,كولكشن جديد,,,,hero1.jpg,,ألوان ناعمة تناسب كل يوم,yes,dots
-offer,1,اشتري ليب جلوس + بلاشر والهايلايتر هدية,,,,🎁,,"Buy 1 lip gloss + 1 blusher, get the highlighter free",yes,gift_highlighter
-offer,2,اشتري ليب جلوس + بلاشر + هايلايتر والشحن مجاناً,,,,🚚,,"Buy lip gloss + blusher + highlighter, get free shipping",yes,free_shipping
-governorate,1,القاهرة,,,,,,,yes,
-governorate,2,الجيزة,,,,,,,yes,
-governorate,3,الإسكندرية,,,,,,,yes,
-governorate,4,القليوبية,,,,,,,yes,
-governorate,5,الشرقية,,,,,,,yes,
-governorate,6,الدقهلية,,,,,,,yes,
-governorate,7,البحيرة,,,,,,,yes,
-governorate,8,المنوفية,,,,,,,yes,
-governorate,9,الغربية,,,,,,,yes,
-governorate,10,كفر الشيخ,,,,,,,yes,
-governorate,11,دمياط,,,,,,,yes,
-governorate,12,بورسعيد,,,,,,,yes,
-governorate,13,الإسماعيلية,,,,,,,yes,
-governorate,14,السويس,,,,,,,yes,
-governorate,15,شمال سيناء,,,,,,,yes,
-governorate,16,جنوب سيناء,,,,,,,yes,
-governorate,17,الفيوم,,,,,,,yes,
-governorate,18,بني سويف,,,,,,,yes,
-governorate,19,المنيا,,,,,,,yes,
-governorate,20,أسيوط,,,,,,,yes,
-governorate,21,سوهاج,,,,,,,yes,
-governorate,22,قنا,,,,,,,yes,
-governorate,23,الأقصر,,,,,,,yes,
-governorate,24,أسوان,,,,,,,yes,
-governorate,25,البحر الأحمر,,,,,,,yes,
-governorate,26,الوادي الجديد,,,,,,,yes,
-governorate,27,مطروح,,,,,,,yes,
-product,1,Pink pearl lip gloss,Lip gloss,140,,gloss1.jpg,,لمعة وردي بلؤلؤ ناعم,yes,
-product,2,Brownie bite lip gloss,Lip gloss,140,,gloss2.jpg,,لمعة بنية دافئة بلون البراوني,yes,
-product,3,Cotton glow highlighter,Highlighter,120,,highlighter1.jpg,,هايلايتر بتوهج ناعم زي القطن,yes,
-product,4,Baby doll blusher,Blusher,180,,blusher1.jpg,,بلاشر وردي ناعم بلمسة بيبي دول,yes,
+banner,2,New collection,,,,hero1.jpg,,Soft shades for every day,yes,dots
+offer,1,"Buy 1 lip gloss + 1 blusher, get the highlighter free",,,,🎁,,Highlighter added automatically as a gift,yes,gift_highlighter
+offer,2,"Buy lip gloss + blusher + highlighter, get free shipping",,,,🚚,,All three together = free shipping,yes,free_shipping
+governorate,1,Cairo,,,,,,,yes,
+governorate,2,Giza,,,,,,,yes,
+governorate,3,Alexandria,,,,,,,yes,
+governorate,4,Qalyubia,,,,,,,yes,
+governorate,5,Sharqia,,,,,,,yes,
+governorate,6,Dakahlia,,,,,,,yes,
+governorate,7,Beheira,,,,,,,yes,
+governorate,8,Menoufia,,,,,,,yes,
+governorate,9,Gharbia,,,,,,,yes,
+governorate,10,Kafr El Sheikh,,,,,,,yes,
+governorate,11,Damietta,,,,,,,yes,
+governorate,12,Port Said,,,,,,,yes,
+governorate,13,Ismailia,,,,,,,yes,
+governorate,14,Suez,,,,,,,yes,
+governorate,15,North Sinai,,,,,,,yes,
+governorate,16,South Sinai,,,,,,,yes,
+governorate,17,Fayoum,,,,,,,yes,
+governorate,18,Beni Suef,,,,,,,yes,
+governorate,19,Minya,,,,,,,yes,
+governorate,20,Asyut,,,,,,,yes,
+governorate,21,Sohag,,,,,,,yes,
+governorate,22,Qena,,,,,,,yes,
+governorate,23,Luxor,,,,,,,yes,
+governorate,24,Aswan,,,,,,,yes,
+governorate,25,Red Sea,,,,,,,yes,
+governorate,26,New Valley,,,,,,,yes,
+governorate,27,Matrouh,,,,,,,yes,
+product,1,Pink pearl lip gloss,Lip gloss,140,,gloss1.jpg,,Soft pink pearl shine,yes,
+product,2,Brownie bite lip gloss,Lip gloss,140,,gloss2.jpg,,Warm brownie shine,yes,
+product,3,Cotton glow highlighter,Highlighter,120,,highlighter1.jpg,,Soft cotton-like glow,yes,
+product,4,Baby doll blusher,Blusher,180,,blusher1.jpg,,Soft pink baby-doll blush,yes,
