@@ -119,7 +119,7 @@ function home(){
    if(b.type==='logo')return '<div class="slide lg'+(i?'':' on')+'"><div class="logo"><b>'+esc(S.name)+'</b><i>'+esc(S.tagline)+'</i></div>'+shop+'</div>';
    return '<div class="slide d'+(i?'':' on')+'"'+(b.img?' style="background-image:url('+b.img+')"':'')+'><div class="box"><h2>'+esc(b.title||'')+'</h2><p>'+esc(b.sub||'')+'</p>'+shop+'</div></div>'}).join('')+
    '<div class="dots">'+BN.map(function(b,i){return '<i class="'+(i?'':'on')+'"></i>'}).join('')+'</div></div>':'')+
-  offersHTML()+galleryHTML()+cats().map(function(c){var L=P.filter(function(p){return p.category===c});
+  offersHTML()+galleryHTML()+'<div class="trust rv"><div><b>Vodafone Cash</b>Pay the order amount on 01013437247</div><div><b>Delivery</b>Across all Egypt</div><div><b>Made to Glow</b>ELORA cosmetics</div></div>'+cats().map(function(c){var L=P.filter(function(p){return p.category===c});
    return '<section><h3>'+esc(c)+'<a href="#/c/'+encodeURIComponent(c)+'">View all</a></h3><div class="grid">'+L.slice(0,4).map(card).join('')+'</div></section>'}).join('');
  clearInterval(tm);var n=0,s=A.querySelectorAll('.slide'),d=A.querySelectorAll('.dots i');
  if(s.length>1)tm=setInterval(function(){s[n].classList.remove('on');d[n].classList.remove('on');n=(n+1)%s.length;s[n].classList.add('on');d[n].classList.add('on')},4000);
