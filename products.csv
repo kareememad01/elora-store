@@ -12,7 +12,7 @@ setting,offers_enabled,,,,,,,,,yes
 setting,vodafone_number,,,,,,,,,01013437247
 setting,vodafone_name,,,,,,,,,Lamia
 banner,1,ELORA,,,,,,,yes,logo
-banner,2,New collection,,,,hero1.jpg,,Soft shades for every day,yes,dots
+banner,2,New collection,,,,hero.svg,,Soft shades for every day,yes,dots
 offer,1,"Buy 1 lip gloss + 1 blusher, get the highlighter free",,,,🎁,,Highlighter added automatically as a gift,yes,gift_highlighter
 offer,2,"Buy lip gloss + blusher + highlighter, get free shipping",,,,🚚,,All three together = free shipping,yes,free_shipping
 governorate,1,Cairo,,,,,,,yes,
@@ -42,12 +42,12 @@ governorate,24,Aswan,,,,,,,yes,
 governorate,25,Red Sea,,,,,,,yes,
 governorate,26,New Valley,,,,,,,yes,
 governorate,27,Matrouh,,,,,,,yes,
-product,1,Pink pearl lip gloss,Lip gloss,140,,mock-gloss-pink.svg,,Soft pink pearl shine,yes,
-product,2,Brownie bite lip gloss,Lip gloss,140,,mock-gloss-brown.svg,,Warm brownie shine,yes,
-product,3,Cotton glow highlighter,Highlighter,120,,mock-highlighter.svg,,Soft cotton-like glow,yes,
-product,4,Baby doll blusher,Blusher,180,,mock-blusher.svg,,Soft pink baby-doll blush,yes,
-gallery,1,Pink pearl gloss,,,,gloss1.svg,,,yes,
-gallery,2,Brownie bite gloss,,,,gloss2.svg,,,yes,
-gallery,3,Cotton glow highlighter,,,,highlighter1.svg,,,yes,
-gallery,4,Baby doll blusher,,,,blusher1.svg,,,yes,
-gallery,5,ELORA packaging,,,,hero1.svg,,,yes,
+product,1,Pink pearl lip gloss,Lip gloss,140,,p-gloss-pink.svg,,Soft pink pearl shine,yes,
+product,2,Brownie bite lip gloss,Lip gloss,140,,p-gloss-brown.svg,,Warm brownie shine,yes,
+product,3,Cotton glow highlighter,Highlighter,120,,p-highlighter.svg,,Soft cotton-like glow,yes,
+product,4,Baby doll blusher,Blusher,180,,p-blusher.svg,,Soft pink baby-doll blush,yes,
+gallery,1,Pink pearl gloss,,,,look1.svg,,,yes,
+gallery,2,Brownie bite gloss,,,,look2.svg,,,yes,
+gallery,3,Cotton glow highlighter,,,,look3.svg,,,yes,
+gallery,4,Baby doll blusher,,,,look4.svg,,,yes,
+gallery,5,ELORA packaging,,,,hero.svg,,,yes,
