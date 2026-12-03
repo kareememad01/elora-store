@@ -23,7 +23,8 @@ header button:active,#cartBtn:active{transform:scale(.88)}
 .dotbg,.hero .slide.d{background-color:var(--pk);background-image:radial-gradient(circle,var(--dk) 36%,transparent 38%),radial-gradient(circle,var(--dk) 36%,transparent 38%);background-size:44px 44px;background-position:0 0,22px 22px}
 .hero{position:relative;height:250px;overflow:hidden;background:var(--a)}
 .slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:#fff;opacity:0;transition:opacity .7s ease,transform .7s ease;background-size:cover;background-position:center;transform:scale(1.04)}
-.slide.on{opacity:1;transform:scale(1);animation:kb 14s ease-in-out infinite alternate}
+.slide.on{opacity:1;transform:scale(1)}
+.slide.on[style*="url("]{animation:kb 18s ease-in-out infinite alternate}
 .slide h2{margin:0;font-size:28px;text-shadow:0 1px 6px #0006}.slide p{margin:0;text-shadow:0 1px 4px #0006}
 .slide.lg{background:var(--a);color:var(--p)}.logo{display:flex;flex-direction:column;align-items:center;line-height:1}
 .logo b{font-size:64px;font-weight:600;letter-spacing:2px;color:var(--p);animation:up .8s cubic-bezier(.2,.9,.3,1) both}
