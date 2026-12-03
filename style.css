@@ -1,6 +1,6 @@
 :root{--a:#623434;--p:#ffcccc;--pk:#ef9bbc;--dk:#3f080d;--t:#111619;--m:#6b7280;--b:#e5e7eb}
 *{box-sizing:border-box}
-body{margin:0;font-family:Rubik,Tahoma,system-ui,sans-serif;background:#fff;color:var(--t);font-size:14px;padding-bottom:96px;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Inter,'Rubik',Tahoma,system-ui,sans-serif;background:#fff;color:var(--t);font-size:14px;padding-bottom:96px;-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer}
 header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 12px;background:var(--a);color:var(--p);box-shadow:0 2px 10px #0002}
@@ -59,7 +59,7 @@ section h3 a{font-size:13px;color:var(--a);text-decoration:underline;font-weight
 .pg{padding:12px}
 .pg .im{aspect-ratio:1/1;border-radius:10px;margin-bottom:12px}
 .pg .im img{animation:zoom .6s cubic-bezier(.2,.9,.3,1) both}
-.pg h1{font-size:20px;margin:6px 0;animation:up .45s .05s both}
+.pg h1{font-family:'Playfair Display',Georgia,serif;font-size:26px;font-weight:600;margin:10px 0 4px;animation:up .45s .05s both}
 .pg .price{margin:6px 0;font-size:19px;animation:up .45s .1s both}
 .pg p{animation:up .45s .15s both}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
@@ -117,23 +117,23 @@ footer a{text-decoration:underline;display:block;margin-bottom:6px}
 /* premium polish */
 body{font-size:15px;letter-spacing:.1px}
 header{height:60px;box-shadow:none;border-bottom:1px solid #ffffff14}
-.brand{font-size:24px;letter-spacing:6px;font-weight:500}
+.brand{font-family:'Playfair Display',Georgia,serif;font-size:25px;letter-spacing:7px;font-weight:600}
 .hero{height:min(78vh,560px);min-height:360px}
 .slide.lg{background:radial-gradient(120% 90% at 50% 0%,#7d3f3f 0%,#623434 55%,#4a2222 100%)}
-.logo b{font-size:clamp(56px,16vw,96px);letter-spacing:10px;font-weight:500;color:#ffe3e3}
-.logo i{font-size:clamp(24px,6vw,34px);color:var(--p)}
+.logo b{font-family:'Playfair Display',Georgia,serif;font-size:clamp(56px,16vw,100px);letter-spacing:12px;font-weight:600;color:#ffe3e3}
+.logo i{font-size:clamp(22px,5.5vw,32px);color:var(--p);opacity:.95}
 .slide .btn{border-radius:999px;padding:14px 34px;letter-spacing:1px;text-transform:uppercase;font-size:12.5px}
 .slide h2{font-size:clamp(24px,6vw,34px);letter-spacing:.5px}
 .slide.d .box{background:#4a2222cc;backdrop-filter:blur(6px);border-radius:16px;padding:18px 26px}
 section{padding:26px 16px}
-section h3{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--a);border-bottom:1px solid #f0d5dd;padding-bottom:10px}
+section h3{font-family:'Playfair Display',Georgia,serif;font-size:22px;letter-spacing:.5px;text-transform:none;color:var(--a);border-bottom:1px solid #f0d5dd;padding-bottom:10px;font-weight:600}
 section h3 a{font-size:11.5px;letter-spacing:1px;text-transform:none;color:var(--m);text-decoration:none;border-bottom:1px solid var(--m)}
 .grid{gap:14px}
 .card{border:0;border-radius:14px;box-shadow:0 2px 14px #62343412;padding-bottom:12px}
-.card h4{font-size:14.5px;letter-spacing:.2px}
+.card h4{font-size:14.5px;letter-spacing:.1px;font-weight:500}
 .price{font-size:15.5px;letter-spacing:.4px}
 .offers{border:0;border-radius:16px;background:linear-gradient(180deg,#fff6f8,#fdeef2);box-shadow:0 4px 20px #62343412;margin:18px 16px 0;padding:16px}
-.offers h3{font-size:12px;letter-spacing:3px;text-transform:uppercase;border:0;padding:0}
+.offers h3{font-family:'Playfair Display',Georgia,serif;font-size:19px;letter-spacing:.3px;text-transform:none;border:0;padding:0;font-weight:600}
 .offer b{font-size:14.5px;line-height:1.45}
 .offer small{font-size:12px;opacity:.85}
 .paybox{border:1px solid #f3d6de;border-radius:14px;padding:14px;background:#fff8fa}
@@ -143,3 +143,31 @@ footer{background:#4a2222;padding:34px 20px}
 .trust{display:flex;gap:10px;padding:18px 16px 4px}
 .trust div{flex:1;border:1px solid #f0d5dd;border-radius:12px;padding:12px 10px;text-align:center;font-size:11.5px;color:var(--a);line-height:1.5;background:#fffafb}
 .trust b{display:block;font-size:12.5px;margin-bottom:3px;letter-spacing:.3px}
+
+/* drawer */
+.panel{background:linear-gradient(180deg,#4a2222,#623434);color:var(--p);position:relative;padding:26px 22px}
+.panel #dn{font-family:'Playfair Display',Georgia,serif;font-size:30px;letter-spacing:8px;display:block}
+.panel #dtag{display:block;font-family:'Brush Script MT','Segoe Script',cursive;font-size:18px;color:#ffd9d9;margin:2px 0 18px;font-style:normal}
+.panel nav a{display:block;padding:15px 0;border-bottom:1px solid #ffffff1f;color:#ffe9e9;font-size:15px;letter-spacing:1.2px}
+.panel nav a:active{opacity:.7}
+#dclose{position:absolute;top:12px;left:12px;background:none;border:0;color:#ffd9d9;font-size:20px;padding:6px}
+/* offers card */
+.offers{background:#fff;border:1px solid #f3d6de;box-shadow:0 10px 30px #62343414}
+.offer{align-items:flex-start;gap:12px;padding:12px 0}
+.offer .ic{width:38px;height:38px;border-radius:50%;background:#fff1f5;display:flex;align-items:center;justify-content:center;font-size:19px;flex:0 0 38px}
+.offer b{font-family:'Playfair Display',Georgia,serif;font-size:16px;font-weight:600;color:#3f080d;line-height:1.35}
+.offer small{font-size:11.5px;letter-spacing:.4px;text-transform:uppercase;color:#9a6a6a;margin-top:3px}
+/* product gallery + sticky bar */
+.pgmain{aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#fdf0f3;display:flex;align-items:center;justify-content:center}
+.pgmain img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs{display:flex;gap:8px;margin:10px 0 4px;overflow-x:auto}
+.thumbs button{width:62px;height:62px;border-radius:10px;overflow:hidden;border:1px solid var(--b);background:#fff;padding:0;flex:0 0 62px}
+.thumbs button.on{border-color:var(--a);box-shadow:0 0 0 2px #62343433}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.sticky{display:none}
+body.onprod .sticky{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:12;background:#fff;border-top:1px solid #f0d5dd;padding:10px 14px;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -6px 20px #62343414}
+.sticky b{font-family:'Playfair Display',Georgia,serif;font-size:14px;display:block;font-weight:600}
+.sticky span{font-size:13px;color:var(--m)}
+.sticky button{background:var(--a);color:var(--p);border:0;border-radius:999px;padding:13px 26px;font-size:12.5px;letter-spacing:1.5px;text-transform:uppercase}
+body.onprod{padding-bottom:120px}
+body.onprod #wa{display:none}
