@@ -46,6 +46,28 @@ function prodUrl(id){return storeUrl()+'#/p/'+encodeURIComponent(id)}
 function reveal(){var els=A.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){for(var i=0;i<els.length;i++)els[i].classList.add('in');return}
  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
  els.forEach(function(e,i){e.style.transitionDelay=(Math.min(i,6)*45)+'ms';io.observe(e)})}
+function parseRule(v){
+ v=String(v||'').trim(); if(!v)return null;
+ if(v==='gift_highlighter')return {legacy:'gift',buy:[],gift:'',ship:false,total:0,off:0};
+ if(v==='free_shipping')return {legacy:'ship',buy:[],gift:'',ship:false,total:0,off:0};
+ var r={buy:[],gift:'',ship:false,total:0,off:0};
+ v.split(/\s+/).forEach(function(tok){var m=tok.split(':'),k=(m[0]||'').toLowerCase(),val=m.slice(1).join(':').trim();
+  if(k==='buy')r.buy=val.split(/[+,]/).map(function(x){return x.trim()}).filter(Boolean);
+  else if(k==='gift')r.gift=val;
+  else if(k==='ship')r.ship=/^(free|yes|1|on|مجان)/i.test(val)||val==='';
+  else if(k==='total'||k==='min')r.total=+val||0;
+  else if(k==='off'||k==='discount')r.off=+val||0});
+ return r}
+function ruleOk(r){
+ if(!r)return false;
+ if(!r.buy.length&&!r.total&&!r.ship&&!r.gift&&!r.off)return false;
+ return r.buy.every(function(b){return cart.some(function(i){
+   if(/^\d+$/.test(b))return String(i.k).split('|')[0]===b;
+   var c=catOf(i);return !!c&&c.toLowerCase()===b.toLowerCase()})})}
+function shipHint(){if(!offersOn())return '';
+ var o=OF.filter(function(x){return x.rule&&x.rule.ship&&!ruleOk(x.rule)})[0];if(!o)return '';
+ var names=o.rule.buy.map(function(b){if(/^\d+$/.test(b)){var p=P.filter(function(x){return String(x.id)===b})[0];return p?p.name:b}return b});
+ return names.length?'<div class="perk hint">Add '+esc(names.join(' + '))+' to get free shipping 🚚</div>':''}
 function applyRows(rows){
  var has=rows.length&&('type' in rows[0])&&rows.some(function(r){return r.type});
  var settings={},banners=[],offers=[],govs=[],prods=[],gallery=[];
@@ -72,6 +94,11 @@ function applyRows(rows){
   old:+p.old_price||0,image:p.image||'',desc:p.description||'',
   opts:(p.options||'').split('|').map(function(s){return s.trim()}).filter(Boolean),
   ok:!/^(no|لا|0|false)$/i.test(p.available||'yes')}}).filter(function(p){return p.name&&p.price>0});
+ OF.forEach(function(o){o.rule=parseRule(o.rule);var r=o.rule;if(!r)return;
+  if(r.legacy){var byCat=function(c){return P.filter(function(p){return p.category.toLowerCase()===String(c).toLowerCase()}).map(function(p){return String(p.id)})};
+   var hi=byCat(S.highlighter);
+   if(r.legacy==='gift'){r.buy=[S.gloss,S.blusher];r.gift=hi[0]||''}
+   else{r.buy=[S.gloss,S.blusher,S.highlighter];r.ship=true}}});
  return Promise.all([].concat(
   P.map(function(p){return resolveImg(p.image).then(function(u){p.img=u})}),
   BN.map(function(b){return resolveImg(b.image).then(function(u){b.img=u})}),
@@ -104,13 +131,16 @@ function offersOn(){return !!S.offersEnabled}
 function galleryHTML(){var L=GA.filter(function(g){return g.img});if(!L.length)return '';
  return '<section class="look"><h3>Our look</h3><div class="gal">'+L.map(function(g){return '<figure class="rv"><img src="'+g.img+'" alt="'+esc(g.title||S.name)+'">'+(g.title?'<figcaption>'+esc(g.title)+'</figcaption>':'')+'</figure>'}).join('')+'</div></section>'}
 function catOf(it){if(it.c)return it.c;var id=String(it.k).split('|')[0];var p=P.filter(function(x){return String(x.id)===id})[0];return p?p.category:''}
-function calc(){var t=0,gift=0,ship=false;
- cart.forEach(function(i){t+=i.p*i.q});
- if(offersOn()){var has=function(c){return cart.some(function(i){return catOf(i)===c})};
-  var G=S.gloss,B=S.blusher,H=S.highlighter;
-  if(has(G)&&has(B)&&has(H))ship=true;
-  if(has(G)&&has(B)){var h=cart.filter(function(i){return catOf(i)===H}).sort(function(a,b){return a.p-b.p})[0];if(h)gift=h.p}}
- return {sub:t,gift:gift,ship:ship,total:Math.max(0,t-gift)}}
+function calc(){var sub=0;cart.forEach(function(i){sub+=i.p*i.q});
+ var res={sub:sub,gift:0,off:0,ship:false,lines:[],total:sub};
+ if(!offersOn())return res;
+ OF.forEach(function(o){var r=o.rule;if(!ruleOk(r))return;if(r.total&&sub<r.total)return;
+  if(r.gift){var g=cart.filter(function(i){return String(i.k).split('|')[0]===String(r.gift)}).sort(function(a,b){return a.p-b.p})[0];
+   if(!g)return;res.gift+=g.p;res.lines.push({k:'gift',t:'🎁 '+((o.en||o.ar||'Gift')+': -'+money(g.p))})}
+  if(r.ship&&!res.ship){res.ship=true;res.lines.push({k:'ship',t:'🚚 Free shipping'})}
+  if(r.off){res.off+=r.off;res.lines.push({k:'off',t:'Discount: -'+money(r.off)})}});
+ res.total=Math.max(0,sub-res.gift-res.off);
+ return res}
 var tm;
 function home(){
  var q=$('q').value.trim().toLowerCase();
@@ -132,7 +162,7 @@ function prodPage(id){var p=P.filter(function(x){return String(x.id)===String(id
  if(!p){A.innerHTML='<p class="empty">Product not found</p>';return}
  var sel=p.opts[0]||'',qty=1,d=p.old>p.price?Math.round((1-p.price/p.old)*100):0;
  var looks=GA.filter(function(g){return g.img}).map(function(g){return g.img});
- var shots=[p.img].concat(looks).filter(Boolean).slice(0,4);
+ var shots=[p.img].concat(looks).filter(function(u,i,a){return u&&a.indexOf(u)===i}).filter(Boolean).slice(0,5);
  A.innerHTML='<div class="pg"><div class="crumb"><a href="#/">Home</a> / <a href="#/c/'+encodeURIComponent(p.category)+'">'+esc(p.category)+'</a></div>'+
   '<div class="pgwrap"><div class="pgmain">'+(p.img?'<img src="'+p.img+'" alt="'+esc(p.name)+'">':'<span class="ph">ELORA</span>')+'</div>'+
   (shots.length>1?'<div class="thumbs">'+shots.map(function(u,i){return '<button data-src="'+u+'" class="'+(i?'':'on')+'"><img src="'+u+'" alt=""></button>'}).join('')+'</div>':'')+'</div>'+
@@ -163,9 +193,8 @@ function cartPage(){
   var items=cart.map(function(i,ix){return '<div class="row"><span>'+esc(i.n)+(i.o?' ('+esc(i.o)+')':'')+'<br><small>'+money(i.p)+'</small></span><span><button data-i="'+ix+'" data-d="-1">−</button> <b>'+i.q+'</b> <button data-i="'+ix+'" data-d="1">+</button></span></div>'}).join('');
   A.innerHTML='<section><h3>Your cart</h3>'+(cart.length?
    items+
-   (cc.gift?'<div class="perk">🎁 Free highlighter gift: -'+money(cc.gift)+'</div>':'')+
-   (cc.ship?'<div class="perk">🚚 Free shipping</div>':'')+
-   (offersOn()&&!cc.ship?'<div class="perk hint">Add lip gloss + blusher + highlighter to get free shipping 🚚</div>':'')+
+   cc.lines.map(function(l){return '<div class="perk">'+esc(l.t)+'</div>'}).join('')+
+   shipHint()+
    '<div class="total"><span>Total</span><span>'+money(cc.total)+'</span></div>'+
    '<div class="shipnote">'+esc(S.shipNote)+'</div>'+
    '<div class="paybox"><b>Payment: Vodafone Cash</b><span>Pay the order amount by Vodafone Cash to <b dir="ltr">'+esc(S.vfNumber)+'</b>'+(S.vfName?' — '+esc(S.vfName):'')+'. Shipping is paid on delivery.</span></div>'+
@@ -180,8 +209,8 @@ function cartPage(){
    if(!$('cn').value.trim()||!$('cph').value.trim()||!$('cg').value||!$('ca').value.trim()){toast('Please enter name, mobile, governorate and address');return}
    var cc2=calc(),m='New order from '+S.name+'\n\n';
    cart.forEach(function(i){m+='- '+i.n+(i.o?' ('+i.o+')':'')+' x '+i.q+' = '+money(i.p*i.q)+'\n'});
-   if(cc2.gift)m+='Gift: free highlighter (-'+money(cc2.gift)+')\n';
-   if(cc2.ship)m+='Shipping: free\n';else m+='Shipping: '+S.shipNote+'\n';
+   cc2.lines.forEach(function(l){m+=l.t+'\n'});
+   if(!cc2.ship)m+='Shipping: '+S.shipNote+'\n';
    m+='\nTotal: '+money(cc2.total)+'\nName: '+$('cn').value+'\nMobile: '+$('cph').value+'\nGovernorate: '+$('cg').value+'\nAddress: '+$('ca').value;
    if($('cno').value)m+='\nNotes: '+$('cno').value;
    if(S.vfNumber)m+='\nPayment: Vodafone Cash to '+S.vfNumber+(S.vfName?' ('+S.vfName+')':'');
