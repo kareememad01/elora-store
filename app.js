@@ -23,11 +23,13 @@ var IMG='',imgCache={};
 function imgUrl(n){if(!n)return '';if(/^(https?:)?\/\//i.test(n)||/^data:/i.test(n))return n;return 'images/'+encodeURIComponent(n)}
 function resolveImg(n){if(!n)return Promise.resolve('');
  if(imgCache[n]!==undefined)return Promise.resolve(imgCache[n]);
+ var fb=(window.PHOTOS&&window.PHOTOS[n])||'';
  function trySrc(u){return new Promise(function(res){var im=new Image();im.onload=function(){res(u)};im.onerror=function(){res(null)};im.src=u})}
- return trySrc(imgUrl(n)).then(function(u){if(u)return u;
-  if(/^(https?:)?\/\//i.test(n)||/^data:/i.test(n))return '';
-  var alt=n.replace(/\.[a-z0-9]+$/i,'')+'.svg';
-  return trySrc(imgUrl(alt))}).then(function(u){imgCache[n]=u||'';return imgCache[n]})}
+ return trySrc(imgUrl(n)).then(function(u){
+   if(u)return u;
+   if(/^(https?:)?\/\//i.test(n)||/^data:/i.test(n))return fb;
+   return trySrc(imgUrl(n.replace(/\.[a-z0-9]+$/i,'')+'.svg'))}).then(function(u){
+   var r=u||fb;imgCache[n]=r;return r})}
 function beep(f1,f2){if(!SOUND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
  var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f1;
  o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.06,AC.currentTime);
