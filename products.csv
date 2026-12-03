@@ -1,6 +1,46 @@
-id,name,category,price,old_price,image,options,description,available
-1,Pink pearl lip gloss,Lip gloss,140,,,,لمعة وردي بلؤلؤ ناعم,yes
-2,Brownie bite lip gloss,Lip gloss,140,,,,لمعة بنية دافئة بلون البراوني,yes
-3,Cotton glow highlighter,Highlighter,120,,,,هايلايتر بتوهج ناعم زي القطن,yes
-4,Baby doll blusher,Blusher,180,,,,بلاشر وردي ناعم بلمسة بيبي دول,yes
-OFFERS,تشغيل العروض (yes او no في عمود available),,,,,,,yes
+type,id,title,category,price,old_price,image,options,description,available,value
+setting,name,,,,,,,,,ELORA
+setting,tagline,,,,,,,,,Made to Glow
+setting,whatsapp,,,,,,,,,201013437247
+setting,instagram,,,,,,,,,https://www.instagram.com/elorra_store
+setting,currency,,,,,,,,,ج.م
+setting,accent,,,,,,,,,#623434
+setting,ship_note,,,,,,,,,سعر الشحن يتحدد عند تأكيد الطلب
+setting,offers_title,,,,,,,,,عروض لفترة محدودة
+setting,offers_badge,,,,,,,,,Limited time
+setting,offers_enabled,,,,,,,,,yes
+banner,1,ELORA,,,,,,,yes,logo
+banner,2,كولكشن جديد,,,,hero1.jpg,,ألوان ناعمة تناسب كل يوم,yes,dots
+offer,1,اشتري ليب جلوس + بلاشر والهايلايتر هدية,,,,🎁,,"Buy 1 lip gloss + 1 blusher, get the highlighter free",yes,gift_highlighter
+offer,2,اشتري ليب جلوس + بلاشر + هايلايتر والشحن مجاناً,,,,🚚,,"Buy lip gloss + blusher + highlighter, get free shipping",yes,free_shipping
+governorate,1,القاهرة,,,,,,,yes,
+governorate,2,الجيزة,,,,,,,yes,
+governorate,3,الإسكندرية,,,,,,,yes,
+governorate,4,القليوبية,,,,,,,yes,
+governorate,5,الشرقية,,,,,,,yes,
+governorate,6,الدقهلية,,,,,,,yes,
+governorate,7,البحيرة,,,,,,,yes,
+governorate,8,المنوفية,,,,,,,yes,
+governorate,9,الغربية,,,,,,,yes,
+governorate,10,كفر الشيخ,,,,,,,yes,
+governorate,11,دمياط,,,,,,,yes,
+governorate,12,بورسعيد,,,,,,,yes,
+governorate,13,الإسماعيلية,,,,,,,yes,
+governorate,14,السويس,,,,,,,yes,
+governorate,15,شمال سيناء,,,,,,,yes,
+governorate,16,جنوب سيناء,,,,,,,yes,
+governorate,17,الفيوم,,,,,,,yes,
+governorate,18,بني سويف,,,,,,,yes,
+governorate,19,المنيا,,,,,,,yes,
+governorate,20,أسيوط,,,,,,,yes,
+governorate,21,سوهاج,,,,,,,yes,
+governorate,22,قنا,,,,,,,yes,
+governorate,23,الأقصر,,,,,,,yes,
+governorate,24,أسوان,,,,,,,yes,
+governorate,25,البحر الأحمر,,,,,,,yes,
+governorate,26,الوادي الجديد,,,,,,,yes,
+governorate,27,مطروح,,,,,,,yes,
+product,1,Pink pearl lip gloss,Lip gloss,140,,gloss1.jpg,,لمعة وردي بلؤلؤ ناعم,yes,
+product,2,Brownie bite lip gloss,Lip gloss,140,,gloss2.jpg,,لمعة بنية دافئة بلون البراوني,yes,
+product,3,Cotton glow highlighter,Highlighter,120,,highlighter1.jpg,,هايلايتر بتوهج ناعم زي القطن,yes,
+product,4,Baby doll blusher,Blusher,180,,blusher1.jpg,,بلاشر وردي ناعم بلمسة بيبي دول,yes,
