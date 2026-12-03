@@ -15,6 +15,10 @@ header button:active,#cartBtn:active{transform:scale(.88)}
 #drawer{position:fixed;inset:0;background:#0006;z-index:20;animation:fade .2s}
 #drawer[hidden],#sbar[hidden],#wa[hidden]{display:none}
 .panel{background:#fff;width:78%;max-width:310px;height:100%;padding:20px;animation:slidein .28s cubic-bezier(.2,.9,.3,1)}
+.paybox{border:1px solid #f0d5dd;background:#fff7f9;border-radius:10px;padding:12px;margin:8px 0 12px;display:grid;gap:4px}
+.paybox b{color:var(--a);font-size:13.5px}
+.paybox span{color:var(--m);font-size:12.5px;line-height:1.5}
+.paybox span b{color:var(--a);font-size:13px}
 .panel nav a{display:block;padding:13px 0;border-bottom:1px solid var(--b)}
 .dotbg,.hero .slide.d{background-color:var(--pk);background-image:radial-gradient(circle,var(--dk) 36%,transparent 38%),radial-gradient(circle,var(--dk) 36%,transparent 38%);background-size:44px 44px;background-position:0 0,22px 22px}
 .hero{position:relative;height:230px;overflow:hidden;background:var(--a)}
@@ -70,7 +74,7 @@ section h3 a{font-size:13px;color:var(--a);text-decoration:underline;font-weight
 .total{display:flex;justify-content:space-between;font-size:17px;font-weight:600;padding:14px 0}
 .shipnote{color:var(--m);font-size:12.5px;margin:-4px 0 10px}
 .f{display:grid;gap:10px;margin-top:6px}
-.f select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--a) 50%),linear-gradient(135deg,var(--a) 50%,transparent 50%);background-position:calc(0% + 16px) 50%,calc(0% + 21px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.f select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--a) 50%),linear-gradient(135deg,var(--a) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 21px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
 .empty{text-align:center;color:var(--m);padding:40px 0}
 footer{text-align:center;color:var(--p);padding:22px;font-size:13px;background:var(--a);margin-top:10px}
 footer a{text-decoration:underline;display:block;margin-bottom:6px}
@@ -82,7 +86,7 @@ footer a{text-decoration:underline;display:block;margin-bottom:6px}
 .offers h3 span{background:var(--a);color:var(--p);font-size:11px;padding:2px 8px;border-radius:20px;font-weight:400}
 .offer{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #f0d5dd;position:relative;z-index:1}
 .offer:first-of-type{border-top:0}
-.offer .ic{font-size:24px}.offer b{display:block;font-weight:500}.offer small{color:var(--m);direction:ltr;display:block;text-align:right}
+.offer .ic{font-size:24px}.offer b{display:block;font-weight:500}.offer small{color:var(--m);display:block;text-align:left}
 .perk{color:#1a7f4b;font-size:13px;padding:4px 0;animation:up .3s both}
 .perk.hint{color:var(--a)}
 #app.pagein{animation:pin .32s ease both}
