@@ -141,7 +141,7 @@ function shadesHTML(){return '<section class="shades"><h3>Shades</h3><div class=
  '</div></section>'}
 function realPatch(){
  P.forEach(function(p){var c=(p.category||'').toLowerCase(),n=(p.name||'').toLowerCase(),f='';
-  if(/gloss/.test(c))f=/pink|pearl|doll/.test(n)?'gloss-pink.jpg':'gloss-brown.jpg';
+  if(/gloss/.test(c))f='shades-gloss.jpg';
   else if(/highlighter/.test(c))f='highlighter-jar.jpg';
   else if(/blush/.test(c))f='shades-blush.jpg';
   if(f)p.img=rimg(f)});
@@ -196,9 +196,7 @@ function prodPage(id){var p=P.filter(function(x){return String(x.id)===String(id
  if(!p){A.innerHTML='<p class="empty">Product not found</p>';return}
  var sel=p.opts[0]||'',qty=1,d=p.old>p.price?Math.round((1-p.price/p.old)*100):0;
  var cat=(p.category||'').toLowerCase();
- var own=/gloss/.test(cat)?['gloss-pink.jpg','gloss-brown.jpg','banner-glosses.jpg','shades-gloss.jpg']:
-  /highlighter/.test(cat)?['highlighter-jar.jpg','offers-packaging.jpg']:
-  /blush/.test(cat)?['shades-blush.jpg','gallery-blush-boxes.jpg']:['banner-glosses.jpg'];
+ var own=[];
  var shots=[p.img].concat(own.map(rimg)).filter(function(u,i,a){return u&&a.indexOf(u)===i}).filter(Boolean).slice(0,5);
  A.innerHTML='<div class="pg"><div class="crumb"><a href="#/">Home</a> / <a href="#/c/'+encodeURIComponent(p.category)+'">'+esc(p.category)+'</a></div>'+
   '<div class="pgwrap"><div class="pgmain">'+(p.img?'<img src="'+p.img+'" alt="'+esc(p.name)+'">':'<span class="ph">ELORA</span>')+'</div>'+
