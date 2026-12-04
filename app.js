@@ -285,10 +285,27 @@ function route(){clearInterval(tm);$('drawer').hidden=true;document.body.classLi
  A.classList.remove('pagein');void A.offsetWidth;A.classList.add('pagein');
  if(a==='c')catPage(v);else if(a==='p')prodPage(v);else if(a==='cart')cartPage();else home();
  if(a!=='')window.scrollTo(0,0)}
+function csvSig(t){var h=0;for(var i=0;i<t.length;i++){h=(h*31+t.charCodeAt(i))|0}return t.length+':'+h}
+var lastSig='',pollT=null;
+function fetchCsv(url,retry){return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).catch(function(e){
+ if(!retry)throw e;
+ return new Promise(function(res){setTimeout(res,1500)}).then(function(){return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()})})})}
+function canRefresh(){return (!location.hash||location.hash==='#'||location.hash==='#/')&&cart.length===0}
+function startPoll(url){clearInterval(pollT);if(!url)return;
+ pollT=setInterval(function(){
+  if(!canRefresh())return;
+  fetchCsv(url,false).then(function(t){
+   if(t.indexOf('type')<0)return;
+   if(csvSig(t)===lastSig)return;
+   if(!canRefresh())return;
+   var y=window.pageYOffset;lastSig=csvSig(t);
+   applyRows(parseCSV(t)).then(realPatch).then(function(){boot();save();window.scrollTo(0,y)})
+  }).catch(function(){})
+ },60000)}
 function load(){var url=S.sheetCsvUrl||(D.sheetCsvUrl||'');
- var first=url?fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}):Promise.reject();
+ var first=url?fetchCsv(url,true):Promise.reject();
  first.catch(function(){var fb=D.sheetCsvFallbackUrl;if(!fb)throw 0;return fetch(fb,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(t.indexOf('type')<0)throw 0;return t})}).catch(function(){return fetch('products.csv',{cache:'no-store'}).then(function(r){return r.text()})})
- .then(function(txt){return applyRows(parseCSV(txt))}).then(realPatch).then(function(){boot();save()})
+ .then(function(txt){lastSig=csvSig(txt);return applyRows(parseCSV(txt))}).then(realPatch).then(function(){boot();save();startPoll(url)})
  .catch(function(){A.innerHTML='<p class="empty">Could not load products. Please refresh the page.</p>'})}
 $('menuBtn').onclick=function(){$('drawer').hidden=false};
 $('drawer').onclick=function(e){if(e.target.id==='drawer')$('drawer').hidden=true};
