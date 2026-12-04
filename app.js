@@ -2,7 +2,7 @@
 'use strict';
 var $=function(i){return document.getElementById(i)};
 var A=$('app'),D=window.STORE||{};
-var S={},P=[],BN=[],OF=[],GV=[],GA=[],cart=[],slideT=null,AC=null,SOUND=true;
+var GROWS=[],RVROWS=[];var S={},P=[],BN=[],OF=[],GV=[],GA=[],cart=[],slideT=null,AC=null,SOUND=true;
 try{SOUND=localStorage.getItem('elora_snd')!=='0'}catch(e){}
 try{cart=JSON.parse(localStorage.getItem('cart')||'[]')||[]}catch(e){cart=[]}
 var DEF={name:'ELORA',tagline:'Made to Glow',whatsapp:'',instagram:'',currency:'EGP',accent:'#623434',
@@ -30,6 +30,21 @@ function resolveImg(n){if(!n)return Promise.resolve('');
    if(/^(https?:)?\/\//i.test(n)||/^data:/i.test(n))return fb;
    return trySrc(imgUrl(n.replace(/\.[a-z0-9]+$/i,'')+'.svg'))}).then(function(u){
    var r=u||fb;imgCache[n]=r;return r})}
+var UB={};
+function userImg(v){v=String(v||'').trim();if(!v)return '';
+ if(/^data:image\//i.test(v))return v;
+ if(/^(https?:)?\/\//i.test(v)){
+  var m=v.match(/drive\.google\.com\/file\/d\/([^\/?#]+)/)||v.match(/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([^&#]+)/);
+  if(m)return 'https://drive.google.com/uc?export=view&id='+m[1];
+  m=v.match(/^https?:\/\/github\.com\/([^\/]+)\/([^\/]+)\/blob\/(.+?)(?:\?.*)?$/);
+  if(m)return 'https://raw.githubusercontent.com/'+m[1]+'/'+m[2]+'/'+m[3];
+  if(/\.svg(\?|#|$)/i.test(v))return '';
+  return v}
+ if(/\.(jpe?g|png|webp|gif|avif)$/i.test(v))return 'images/'+v.split('/').map(encodeURIComponent).join('/');
+ return ''}
+function probe(v){var u=userImg(v);if(!u)return Promise.resolve('');
+ return new Promise(function(res){var im=new Image(),done=false;function fin(x){if(!done){done=true;res(x)}}
+  im.onload=function(){fin(u)};im.onerror=function(){fin('')};setTimeout(function(){fin('')},7000);im.src=u})}
 function beep(f1,f2){if(!SOUND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
  var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f1;
  o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.06,AC.currentTime);
@@ -51,7 +66,7 @@ function ruleText(r){var out=(r.value||'').trim();
  if(r._row){for(var i=11;i<r._row.length;i++){var c=(r._row[i]||'').trim();if(!c)continue;
   out+=(/^(buy|gift|ship|total|min|off|discount)\s*:/i.test(c)?' ':',')+c}}
  return out.trim()}
-function emo(v,dflt){v=String(v||'').trim();if(!v)return dflt;
+function emo(v,dflt){v=String(v||'').trim();if(!v)return dflt;if(/^https?:|\.(jpe?g|png|webp|gif|svg|avif)\b/i.test(v))return dflt;
  if(/[\u3000-\u9fff\uff00-\uffef]/.test(v)||v.length>8)return dflt;return v}
 function parseRule(v){
  v=String(v||'').trim(); if(!v)return null;
@@ -77,11 +92,12 @@ function shipHint(){if(!offersOn())return '';
  return names.length?'<div class="perk hint">Add '+esc(names.join(' + '))+' to get free shipping 🚚</div>':''}
 function applyRows(rows){
  var has=rows.length&&('type' in rows[0])&&rows.some(function(r){return r.type});
- var settings={},banners=[],offers=[],govs=[],prods=[],gallery=[];
+ var settings={},banners=[],offers=[],govs=[],prods=[],gallery=[],reviews=[];
  if(has){rows.forEach(function(r){var t=(r.type||'').toLowerCase();
   if(t==='setting'){settings[(r.id||'').toLowerCase()]=r.value}
   else if(t==='banner'){banners.push({type:(r.value||'dots').toLowerCase(),title:r.title||r.name,sub:r.description,image:r.image,ok:!/^(no|لا|0|false)$/i.test(r.available||'yes'),id:r.id})}
-  else if(t==='offer'){var rt=ruleText(r).toLowerCase();offers.push({icon:emo(r.image,/ship/.test(rt)?'🚚':'🎁'),ar:r.title||r.name,en:r.description,rule:rt,ok:!/^(no|لا|0|false)$/i.test(r.available||'yes'),id:r.id})}
+  else if(t==='offer'){var rt=ruleText(r).toLowerCase();offers.push({photo:(r.options||(userImg(r.image)?r.image:'')),icon:emo(r.image,/ship/.test(rt)?'🚚':'🎁'),ar:r.title||r.name,en:r.description,rule:rt,ok:!/^(no|لا|0|false)$/i.test(r.available||'yes'),id:r.id})}
+  else if(t==='review'){reviews.push({image:r.image,ok:!/^(no|لا|0|false)$/i.test(r.available||'yes')})}
   else if(t==='gallery'){gallery.push({title:r.title||'',image:r.image,ok:!/^(no|لا|0|false)$/i.test(r.available||'yes')})}
   else if(t==='governorate'||t==='gov'){if(!/^(no|لا|0|false)$/i.test(r.available||'yes'))govs.push(r.title||r.name)}
   else if(t==='product'||t===''){if(r.title||r.name)prods.push(r)}
@@ -108,8 +124,16 @@ function applyRows(rows){
    var hi=byCat(S.highlighter);
    if(r.legacy==='gift'){r.buy=[S.gloss,S.blusher];r.gift=hi[0]||''}
    else{r.buy=[S.gloss,S.blusher,S.highlighter];r.ship=true}}});
+ GROWS=gallery.filter(function(g){return g.ok});RVROWS=reviews.filter(function(r){return r.ok});
+ UB={banner:settings.img_banner||'',shBlush:settings.img_shades_blush||'',shGloss:settings.img_shades_gloss||''};
  return Promise.all([].concat(
   P.map(function(p){return resolveImg(p.image).then(function(u){p.img=u})}),
+  P.map(function(p){return probe(p.image).then(function(u){p.uimg=u})}),
+  BN.map(function(b){return probe(b.image).then(function(u){b.uimg=u})}),
+  GROWS.map(function(g){return probe(g.image).then(function(u){g.uimg=u})}),
+  RVROWS.map(function(g){return probe(g.image).then(function(u){g.uimg=u})}),
+  OF.map(function(o){return probe(o.photo).then(function(u){o.uphoto=u})}),
+  Object.keys(UB).map(function(k){return probe(UB[k]).then(function(u){UB[k]=u})}),
   BN.map(function(b){return resolveImg(b.image).then(function(u){b.img=u})}),
   GA.map(function(g){return resolveImg(g.image).then(function(u){g.img=u})})
  ))}
@@ -134,33 +158,35 @@ function card(p,ix){var d=p.old>p.price?Math.round((1-p.price/p.old)*100):0;
   (p.opts.length?'<div class="opt">'+p.opts.length+' options</div>':'')+
   '<div class="price">'+money(p.price)+(d?'<s>'+money(p.old)+'</s>':'')+'</div></a>'}
 function rimg(n){return (window.REAL&&window.REAL[n])||imgUrl(n)}
-function bannerHTML(){return '<section class="bigbanner rv"><img src="'+rimg('banner-glosses.jpg')+'" alt="ELORA lip gloss collection"></section>'}
+function bannerHTML(){return '<section class="bigbanner rv"><img src="'+(UB.banner||rimg('banner-glosses.jpg'))+'" alt="ELORA lip gloss collection"></section>'}
 function shadesHTML(){return '<section class="shades"><h3>Shades</h3><div class="shgrid">'+
- '<figure class="rv"><img src="'+rimg('shades-blush.jpg')+'" alt="ELORA blusher shade"><figcaption>Blusher shade</figcaption></figure>'+
- '<figure class="rv"><img src="'+rimg('shades-gloss.jpg')+'" alt="ELORA lip gloss shades"><figcaption>Lip gloss shades</figcaption></figure>'+
+ '<figure class="rv"><img src="'+(UB.shBlush||rimg('shades-blush.jpg'))+'" alt="ELORA blusher shade"><figcaption>Blusher shade</figcaption></figure>'+
+ '<figure class="rv"><img src="'+(UB.shGloss||rimg('shades-gloss.jpg'))+'" alt="ELORA lip gloss shades"><figcaption>Lip gloss shades</figcaption></figure>'+
  '</div></section>'}
 function realPatch(){
  P.forEach(function(p){var c=(p.category||'').toLowerCase(),n=(p.name||'').toLowerCase(),f='';
   if(/gloss/.test(c))f='banner-glosses.jpg';
   else if(/highlighter/.test(c))f='highlighter-jar.jpg';
   else if(/blush/.test(c))f='shades-blush.jpg';
-  if(f)p.img=rimg(f)});
- BN.forEach(function(b){if(b.type!=='logo')b.img=rimg('gallery-blush-boxes.jpg')});
- GA=[{title:'Blush boxes',img:rimg('gallery-blush-boxes.jpg')},{title:'Lip gloss collection',img:rimg('banner-glosses.jpg')},
+  if(f)p.img=rimg(f);if(p.uimg)p.img=p.uimg});
+ BN.forEach(function(b){if(b.type!=='logo')b.img=b.uimg||rimg('gallery-blush-boxes.jpg')});
+ var DG=[{title:'Blush boxes',img:rimg('gallery-blush-boxes.jpg')},{title:'Lip gloss collection',img:rimg('banner-glosses.jpg')},
   {title:'ELORA packaging',img:rimg('offers-packaging.jpg')},{title:'Highlighter',img:rimg('highlighter-jar.jpg')},
   {title:'Blusher shade',img:rimg('shades-blush.jpg')}];
+ GROWS.forEach(function(g,i){if(!g.uimg)return;var it={title:g.title||(DG[i]?DG[i].title:''),img:g.uimg};if(i<DG.length)DG[i]=it;else DG.push(it)});
+ GA=DG;
 }
 var OFFIMG=['highlighter-jar.jpg','offers-packaging.jpg'];
 function offersHTML(){if(!offersOn()||!OF.length)return '';
  return '<div class="offers rv"><h3>'+esc(S.offersTitle)+'<span>'+esc(S.offersBadge)+'</span></h3>'+
-  OF.map(function(o,i){return '<div class="offer"><div class="oimg"><img src="'+rimg(OFFIMG[i%OFFIMG.length])+'" alt=""></div>'+
+  OF.map(function(o,i){return '<div class="offer"><div class="oimg"><img src="'+(o.uphoto||rimg(OFFIMG[i%OFFIMG.length]))+'" alt=""></div>'+
    '<div class="otx"><span class="ic">'+esc(o.icon)+'</span><div><b>'+esc(o.ar)+'</b><small>'+esc(o.en)+'</small></div></div></div>'}).join('')+
   '</div>'}
 function offersOn(){return !!S.offersEnabled}
 var REVIEWS=['review-01.jpg','review-02.jpg','review-03.jpg','review-04.jpg','review-05.jpg','review-06.jpg','review-07.jpg','review-08.jpg','review-09.jpg','review-10.jpg','review-11.jpg','review-12.jpg','review-13.jpg','review-14.jpg','review-15.jpg','review-16.jpg'];
 function reviewsHTML(){
  return '<section class="reviews"><h3>What customers say</h3><div class="rvgrid">'+
-  REVIEWS.map(function(n){return '<figure class="rvshot rv"><img src="'+rimg(n)+'" alt="ELORA customer review" loading="lazy"></figure>'}).join('')+
+  (function(){var U=RVROWS.filter(function(r){return r.uimg}).map(function(r){return r.uimg});return U.length?U:REVIEWS.map(rimg)})().map(function(src){return '<figure class="rvshot rv"><img src="'+src+'" alt="ELORA customer review" loading="lazy"></figure>'}).join('')+
   '</div></section>'}
 function galleryHTML(){var L=GA.filter(function(g){return g.img});if(!L.length)return '';
  return '<section class="look"><h3>Our look</h3><div class="gal">'+L.map(function(g){return '<figure class="rv"><img src="'+g.img+'" alt="'+esc(g.title||S.name)+'">'+(g.title?'<figcaption>'+esc(g.title)+'</figcaption>':'')+'</figure>'}).join('')+'</div></section>'}
@@ -269,7 +295,7 @@ $('searchBtn').onclick=function(){var b=$('sbar');b.hidden=!b.hidden;if(!b.hidde
 $('q').oninput=function(){clearTimeout(tm);tm=setTimeout(function(){if(location.hash&&location.hash!=='#/')location.hash='#/';home()},180)};
 A.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a.card'):null;if(!a)return;var h=a.getAttribute('href');if(!h||h.charAt(0)!=='#')return;e.preventDefault();if(location.hash===h)route();else location.hash=h});
 window.addEventListener('hashchange',route);window.addEventListener('popstate',route);
-window.STORE=S;window.__elora={P:function(){return P},S:function(){return S},cart:function(){return cart}};
+window.STORE=S;window.__elora={loadCsv:function(t){return applyRows(parseCSV(t)).then(realPatch).then(function(){boot()})},P:function(){return P},S:function(){return S},cart:function(){return cart}};
 S=Object.assign({},DEF,D);
 load();
 })();
