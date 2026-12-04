@@ -133,10 +133,41 @@ function card(p,ix){var d=p.old>p.price?Math.round((1-p.price/p.old)*100):0;
   '<h4>'+esc(p.name)+'</h4>'+
   (p.opts.length?'<div class="opt">'+p.opts.length+' options</div>':'')+
   '<div class="price">'+money(p.price)+(d?'<s>'+money(p.old)+'</s>':'')+'</div></a>'}
+function rimg(n){return (window.REAL&&window.REAL[n])||imgUrl(n)}
+function bannerHTML(){return '<section class="bigbanner rv"><img src="'+rimg('banner-glosses.jpg')+'" alt="ELORA lip gloss collection"></section>'}
+function shadesHTML(){return '<section class="shades"><h3>Shades</h3><div class="shgrid">'+
+ '<figure class="rv"><img src="'+rimg('shades-blush.jpg')+'" alt="ELORA blusher shade"><figcaption>Blusher shade</figcaption></figure>'+
+ '<figure class="rv"><img src="'+rimg('shades-gloss.jpg')+'" alt="ELORA lip gloss shades"><figcaption>Lip gloss shades</figcaption></figure>'+
+ '</div></section>'}
+function realPatch(){
+ P.forEach(function(p){var c=(p.category||'').toLowerCase(),n=(p.name||'').toLowerCase(),f='';
+  if(/gloss/.test(c))f=/pink|pearl|doll/.test(n)?'gloss-pink.jpg':'gloss-brown.jpg';
+  else if(/highlighter/.test(c))f='highlighter-jar.jpg';
+  else if(/blush/.test(c))f='shades-blush.jpg';
+  if(f)p.img=rimg(f)});
+ GA=[{title:'Blush boxes',img:rimg('gallery-blush-boxes.jpg')},{title:'Lip gloss collection',img:rimg('banner-glosses.jpg')},
+  {title:'ELORA packaging',img:rimg('offers-packaging.jpg')},{title:'Highlighter',img:rimg('highlighter-jar.jpg')},
+  {title:'Blusher shade',img:rimg('shades-blush.jpg')}];
+}
 function offersHTML(){if(!offersOn()||!OF.length)return '';
  return '<div class="offers rv"><h3>'+esc(S.offersTitle)+'<span>'+esc(S.offersBadge)+'</span></h3>'+
-  OF.map(function(o){return '<div class="offer"><span class="ic">'+esc(o.icon)+'</span><div><b>'+esc(o.ar)+'</b><small>'+esc(o.en)+'</small></div></div>'}).join('')+'</div>'}
+  OF.map(function(o){return '<div class="offer"><span class="ic">'+esc(o.icon)+'</span><div><b>'+esc(o.ar)+'</b><small>'+esc(o.en)+'</small></div></div>'}).join('')+'</div>'+'<div class="offimg"><img src="'+rimg('offers-packaging.jpg')+'" alt="ELORA packaging"></div>'}
 function offersOn(){return !!S.offersEnabled}
+var REVIEWS=[
+ {t:'انا مفيش حد شافني بالبلاشر والهايلايتر إلا وسألني منين بجد، وأنا مبسوطة بيه جدًا، وأنا أصلًا طبيعتي مش بثبت علي وشي الحاجات دي خالص وكل شوية كنت بفضل أحط. بجد هو بيفضل ثابت معايا طول اليوم، شكرًا شكرًا بجد فعلًا',e:'❤️',big:1},
+ {t:'هو البلاشر يا قلبي تحفة أوي بجد وثابت أوي والله، والليب جلاس تحفة وبيفضل ثابت طول اليوم',e:'❤️'},
+ {t:'وصلني يا حبيبتي تحفة أوي، البلاشر شكله تحفة وريحته حلوة أوي مش عارفة إيه العلاقة، والليب جلوس خطير بجد ريحته لبان كده كنا بناكلو زمان',e:'💖'},
+ {t:'الأوردر وصل يا قلبي وكالعادة تحفة بجد، وحاسة المرة دي اتقل وبيثبت أكتر كمان، ولاحظت إن الطعم اتغير بطعم الـ bubblegum، تحفة والريحة حلوة وأنا حاطاه على بوقي ريحته طالعة',e:'😊'},
+ {t:'فتحت الحاجة بجد تحفة أوي، عجبوني أوي أوي عامة',e:'😂'},
+ {t:'البلاشر وليب جلوس فوق الخيال، عمومًا حاجتك كلها خطيرة ربنا يوفقك، والهيلايتر فوق التحفة',e:'🤭'},
+ {t:'والله الليب جلوس تحفة مبقتش أعرف أقعد من غيره',e:'😂'},
+ {t:'بجد تحفة وعجب أخواتي جدًا، تسلمي وتعبتك معايا بجد شكرًا',e:'💖'}
+];
+function reviewsHTML(){
+ return '<section class="reviews"><h3>What customers say</h3><div class="rvgrid">'+
+  REVIEWS.map(function(r){return '<figure class="rvcard rv'+(r.big?' big':'')+'"><div class="stars" aria-label="5 out of 5">★★★★★</div>'+
+   '<blockquote dir="rtl" lang="ar">'+esc(r.t)+'</blockquote><figcaption><span>'+esc(r.e)+'</span> ELORA customer</figcaption></figure>'}).join('')+
+  '</div></section>'}
 function galleryHTML(){var L=GA.filter(function(g){return g.img});if(!L.length)return '';
  return '<section class="look"><h3>Our look</h3><div class="gal">'+L.map(function(g){return '<figure class="rv"><img src="'+g.img+'" alt="'+esc(g.title||S.name)+'">'+(g.title?'<figcaption>'+esc(g.title)+'</figcaption>':'')+'</figure>'}).join('')+'</div></section>'}
 function catOf(it){if(it.c)return it.c;var id=String(it.k).split('|')[0];var p=P.filter(function(x){return String(x.id)===id})[0];return p?p.category:''}
@@ -159,8 +190,8 @@ function home(){
  A.innerHTML=(BN.length?'<div class="hero">'+BN.map(function(b,i){
    if(b.type==='logo')return '<div class="slide lg'+(i?'':' on')+'"><div class="logo"><b>'+esc(S.name)+'</b><i>'+esc(S.tagline)+'</i></div>'+shop+'</div>';
    return '<div class="slide d'+(i?'':' on')+'"'+(b.img?' style="background-image:url('+b.img+')"':'')+'><div class="box"><h2>'+esc(b.title||'')+'</h2><p>'+esc(b.sub||'')+'</p>'+shop+'</div></div>'}).join('')+
-   '<div class="dots">'+BN.map(function(b,i){return '<i class="'+(i?'':'on')+'"></i>'}).join('')+'</div></div>':'')+
-  offersHTML()+galleryHTML()+'<div class="trust rv"><div><b>Vodafone Cash</b>Pay the order amount on 01013437247</div><div><b>Delivery</b>Across all Egypt</div><div><b>Made to Glow</b>ELORA cosmetics</div></div>'+cats().map(function(c){var L=P.filter(function(p){return p.category===c});
+   '<div class="dots">'+BN.map(function(b,i){return '<i class="'+(i?'':'on')+'"></i>'}).join('')+'</div></div>':'')+bannerHTML()+
+  offersHTML()+reviewsHTML()+shadesHTML()+galleryHTML()+'<div class="trust rv"><div><b>Vodafone Cash</b>Pay the order amount on '+esc(S.vfNumber)+'</div><div><b>Delivery</b>Across all Egypt</div><div><b>Made to Glow</b>ELORA cosmetics</div></div>'+cats().map(function(c){var L=P.filter(function(p){return p.category===c});
    return '<section><h3>'+esc(c)+'<a href="#/c/'+encodeURIComponent(c)+'">View all</a></h3><div class="grid">'+L.slice(0,4).map(card).join('')+'</div></section>'}).join('');
  clearInterval(tm);var n=0,s=A.querySelectorAll('.slide'),d=A.querySelectorAll('.dots i');
  if(s.length>1)tm=setInterval(function(){s[n].classList.remove('on');d[n].classList.remove('on');n=(n+1)%s.length;s[n].classList.add('on');d[n].classList.add('on')},4000);
@@ -234,7 +265,7 @@ function route(){clearInterval(tm);$('drawer').hidden=true;document.body.classLi
 function load(){var url=S.sheetCsvUrl||(D.sheetCsvUrl||'');
  var first=url?fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}):Promise.reject();
  first.catch(function(){return fetch('products.csv',{cache:'no-store'}).then(function(r){return r.text()})})
- .then(function(txt){return applyRows(parseCSV(txt))}).then(function(){boot();save()})
+ .then(function(txt){return applyRows(parseCSV(txt))}).then(realPatch).then(function(){boot();save()})
  .catch(function(){A.innerHTML='<p class="empty">Could not load products. Please refresh the page.</p>'})}
 $('menuBtn').onclick=function(){$('drawer').hidden=false};
 $('drawer').onclick=function(e){if(e.target.id==='drawer')$('drawer').hidden=true};
