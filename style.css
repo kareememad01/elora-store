@@ -171,3 +171,93 @@ body.onprod .sticky{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:
 .sticky button{background:var(--a);color:var(--p);border:0;border-radius:999px;padding:13px 26px;font-size:12.5px;letter-spacing:1.5px;text-transform:uppercase}
 body.onprod{padding-bottom:120px}
 body.onprod #wa{display:none}
+
+/* ============ typography system v2 ============ */
+:root{
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Inter',-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --ink:#2b1414; --ink2:#6b4a4a; --line:#f0d5dd;
+}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:15px;line-height:1.62;letter-spacing:.005em;color:var(--ink);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:"kern" 1,"liga" 1}
+p,li,span,small,label{font-family:var(--sans)}
+h1,h2,h3,h4,h5,.brand,#dn,.total span:last-child{font-family:var(--serif);font-weight:600;letter-spacing:-.005em}
+
+/* header */
+header .brand,.brand{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.34em;text-transform:none}
+
+/* section headings */
+section h3{font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:.005em;line-height:1.25;
+  border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px;color:var(--ink)}
+
+/* drawer */
+.panel{background:linear-gradient(178deg,#4a2222 0%,#5a2c2c 60%,#623434 100%);color:#ffe3e3;padding:22px 24px 30px;
+  box-shadow:-18px 0 50px #2b141433;display:flex;flex-direction:column}
+.panel .dhead{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.panel #dn{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.3em;line-height:1;color:#fff0f0;margin:0}
+#dclose{position:static;flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid #ffffff33;
+  background:transparent;color:#ffd9d9;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
+#dclose:active{background:#ffffff14}
+.panel #dtag{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:16px;letter-spacing:.06em;
+  color:#ffcdcd;margin:6px 0 22px;text-transform:none}
+.panel nav{margin-top:2px}
+.panel nav a{font-family:var(--serif);font-size:19px;font-weight:500;letter-spacing:.02em;color:#fff2f2;
+  padding:15px 2px;border-bottom:1px solid #ffffff1a;line-height:1.2}
+.panel nav a:last-child{border-bottom:0}
+.panel .dfoot{margin-top:auto;padding-top:26px;font-family:var(--sans);font-size:10.5px;letter-spacing:.28em;
+  text-transform:uppercase;color:#ffc9c9aa}
+
+/* hero */
+.logo b{font-family:var(--serif);font-weight:600;letter-spacing:.16em;line-height:1}
+.logo i{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:.08em;text-transform:none;opacity:.95}
+.slide h2{font-family:var(--serif);font-weight:600;letter-spacing:.01em}
+
+/* offers */
+.offers h3{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:.005em}
+.offers h3 span{font-family:var(--sans);font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  background:#623434;color:#ffdada;padding:5px 10px;border-radius:999px}
+.offer b{font-family:var(--serif);font-size:16.5px;font-weight:500;line-height:1.38;letter-spacing:.002em;color:var(--ink)}
+.offer small{font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#a37777}
+
+/* product cards */
+.card h4{font-family:var(--serif);font-size:16px;font-weight:500;letter-spacing:.01em;line-height:1.35;margin:10px 0 4px}
+.card .price,.price{font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.06em;
+  font-variant-numeric:tabular-nums;color:var(--ink2)}
+
+/* product page */
+.pg h1{font-family:var(--serif);font-size:27px;font-weight:600;line-height:1.2;letter-spacing:-.005em;margin:14px 0 6px}
+.pg .price{font-size:15px;letter-spacing:.07em;color:var(--ink);font-weight:500}
+.pg p{font-family:var(--sans);font-size:14.5px;color:var(--ink2);line-height:1.65}
+.crumb{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a37777}
+.crumb a{color:#a37777;text-decoration:none}
+
+/* cart */
+#app section .row span:first-child{font-family:var(--serif);font-size:16.5px;font-weight:500;letter-spacing:.008em;color:var(--ink)}
+#app section .row small{font-family:var(--sans);font-size:12px;font-weight:400;letter-spacing:.08em;color:#a37777;
+  font-variant-numeric:tabular-nums}
+.row button{font-family:var(--sans);font-size:15px;font-weight:500;width:30px;height:30px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--ink)}
+.row b{font-family:var(--sans);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;min-width:14px;display:inline-block;text-align:center}
+.perk{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.02em;color:#8a3b3b}
+.perk.hint{font-weight:400;font-style:italic;color:#a37777}
+.total{align-items:baseline;border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+.total span:first-child{font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2)}
+.total span:last-child{font-family:var(--serif);font-size:27px;font-weight:600;letter-spacing:.005em}
+.shipnote{font-family:var(--sans);font-size:12px;line-height:1.6;color:#a37777;letter-spacing:.01em}
+.paybox b{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.paybox span{font-family:var(--sans);font-size:12.5px;line-height:1.7;color:var(--ink2)}
+.paybox span b{font-size:12.5px;letter-spacing:.04em;text-transform:none;color:var(--ink);font-variant-numeric:tabular-nums}
+.f input,.f select{font-family:var(--sans);font-size:14px;letter-spacing:.01em;color:var(--ink)}
+.f input::placeholder{color:#b39191;letter-spacing:.02em}
+button.main,.btn,.sharebtn,.sticky button{font-family:var(--sans);font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+button.main{font-size:11.5px;padding:16px 18px;border-radius:999px}
+.sharebtn{font-size:10.5px;letter-spacing:.18em;color:#8a3b3b}
+.sticky b{font-family:var(--serif);font-size:14.5px;font-weight:600;letter-spacing:.01em}
+.sticky span{font-family:var(--sans);font-size:12px;letter-spacing:.06em;color:#a37777;font-variant-numeric:tabular-nums}
+.chips button{font-family:var(--sans);font-size:11.5px;letter-spacing:.08em}
+.qty b{font-family:var(--sans);font-weight:600;font-variant-numeric:tabular-nums}
+footer p{font-family:var(--sans);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#a37777}
+.empty{font-family:var(--serif);font-style:italic;font-size:16px;color:#a37777}
+.gal figcaption{font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#a37777}
+#toast{font-family:var(--sans);font-size:12.5px;letter-spacing:.06em}
