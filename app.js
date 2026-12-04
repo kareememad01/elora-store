@@ -154,20 +154,10 @@ function offersHTML(){if(!offersOn()||!OF.length)return '';
  return '<div class="offers rv"><h3>'+esc(S.offersTitle)+'<span>'+esc(S.offersBadge)+'</span></h3>'+
   OF.map(function(o){return '<div class="offer"><span class="ic">'+esc(o.icon)+'</span><div><b>'+esc(o.ar)+'</b><small>'+esc(o.en)+'</small></div></div>'}).join('')+'</div>'+'<div class="offimg"><img src="'+rimg('offers-packaging.jpg')+'" alt="ELORA packaging"></div>'}
 function offersOn(){return !!S.offersEnabled}
-var REVIEWS=[
- {t:'انا مفيش حد شافني بالبلاشر والهايلايتر إلا وسألني منين بجد، وأنا مبسوطة بيه جدًا، وأنا أصلًا طبيعتي مش بثبت علي وشي الحاجات دي خالص وكل شوية كنت بفضل أحط. بجد هو بيفضل ثابت معايا طول اليوم، شكرًا شكرًا بجد فعلًا',e:'❤️',big:1},
- {t:'هو البلاشر يا قلبي تحفة أوي بجد وثابت أوي والله، والليب جلاس تحفة وبيفضل ثابت طول اليوم',e:'❤️'},
- {t:'وصلني يا حبيبتي تحفة أوي، البلاشر شكله تحفة وريحته حلوة أوي مش عارفة إيه العلاقة، والليب جلوس خطير بجد ريحته لبان كده كنا بناكلو زمان',e:'💖'},
- {t:'الأوردر وصل يا قلبي وكالعادة تحفة بجد، وحاسة المرة دي اتقل وبيثبت أكتر كمان، ولاحظت إن الطعم اتغير بطعم الـ bubblegum، تحفة والريحة حلوة وأنا حاطاه على بوقي ريحته طالعة',e:'😊'},
- {t:'فتحت الحاجة بجد تحفة أوي، عجبوني أوي أوي عامة',e:'😂'},
- {t:'البلاشر وليب جلوس فوق الخيال، عمومًا حاجتك كلها خطيرة ربنا يوفقك، والهيلايتر فوق التحفة',e:'🤭'},
- {t:'والله الليب جلوس تحفة مبقتش أعرف أقعد من غيره',e:'😂'},
- {t:'بجد تحفة وعجب أخواتي جدًا، تسلمي وتعبتك معايا بجد شكرًا',e:'💖'}
-];
+var REVIEWS=['review-01.jpg','review-02.jpg','review-03.jpg','review-04.jpg','review-05.jpg','review-06.jpg','review-07.jpg','review-08.jpg','review-09.jpg','review-10.jpg','review-11.jpg','review-12.jpg','review-13.jpg','review-14.jpg','review-15.jpg','review-16.jpg'];
 function reviewsHTML(){
  return '<section class="reviews"><h3>What customers say</h3><div class="rvgrid">'+
-  REVIEWS.map(function(r){return '<figure class="rvcard rv'+(r.big?' big':'')+'"><div class="stars" aria-label="5 out of 5">★★★★★</div>'+
-   '<blockquote dir="rtl" lang="ar">'+esc(r.t)+'</blockquote><figcaption><span>'+esc(r.e)+'</span> ELORA customer</figcaption></figure>'}).join('')+
+  REVIEWS.map(function(n){return '<figure class="rvshot rv"><img src="'+rimg(n)+'" alt="ELORA customer review" loading="lazy"></figure>'}).join('')+
   '</div></section>'}
 function galleryHTML(){var L=GA.filter(function(g){return g.img});if(!L.length)return '';
  return '<section class="look"><h3>Our look</h3><div class="gal">'+L.map(function(g){return '<figure class="rv"><img src="'+g.img+'" alt="'+esc(g.title||S.name)+'">'+(g.title?'<figcaption>'+esc(g.title)+'</figcaption>':'')+'</figure>'}).join('')+'</div></section>'}
