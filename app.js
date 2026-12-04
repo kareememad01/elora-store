@@ -195,8 +195,11 @@ function catPage(c){var L=P.filter(function(p){return p.category===c});
 function prodPage(id){var p=P.filter(function(x){return String(x.id)===String(id)})[0];
  if(!p){A.innerHTML='<p class="empty">Product not found</p>';return}
  var sel=p.opts[0]||'',qty=1,d=p.old>p.price?Math.round((1-p.price/p.old)*100):0;
- var looks=GA.filter(function(g){return g.img}).map(function(g){return g.img});
- var shots=[p.img].concat(looks).filter(function(u,i,a){return u&&a.indexOf(u)===i}).filter(Boolean).slice(0,5);
+ var cat=(p.category||'').toLowerCase();
+ var own=/gloss/.test(cat)?['gloss-pink.jpg','gloss-brown.jpg','banner-glosses.jpg','shades-gloss.jpg']:
+  /highlighter/.test(cat)?['highlighter-jar.jpg','offers-packaging.jpg']:
+  /blush/.test(cat)?['shades-blush.jpg','gallery-blush-boxes.jpg']:['banner-glosses.jpg'];
+ var shots=[p.img].concat(own.map(rimg)).filter(function(u,i,a){return u&&a.indexOf(u)===i}).filter(Boolean).slice(0,5);
  A.innerHTML='<div class="pg"><div class="crumb"><a href="#/">Home</a> / <a href="#/c/'+encodeURIComponent(p.category)+'">'+esc(p.category)+'</a></div>'+
   '<div class="pgwrap"><div class="pgmain">'+(p.img?'<img src="'+p.img+'" alt="'+esc(p.name)+'">':'<span class="ph">ELORA</span>')+'</div>'+
   (shots.length>1?'<div class="thumbs">'+shots.map(function(u,i){return '<button data-src="'+u+'" class="'+(i?'':'on')+'"><img src="'+u+'" alt=""></button>'}).join('')+'</div>':'')+'</div>'+
@@ -205,7 +208,8 @@ function prodPage(id){var p=P.filter(function(x){return String(x.id)===String(id
   '<div class="qty"><button id="mi">−</button><b id="qn">1</b><button id="pl">+</button></div>'+
   '<button class="main" id="add"'+(p.ok?'':' disabled')+'>'+(p.ok?'Add to cart':'Sold out')+'</button>'+
   '<button class="sharebtn" id="shr2">Share product</button></div>'+
-  '<div class="sticky"><div><b>'+esc(p.name)+'</b><span>'+money(p.price)+'</span></div><button id="add2"'+(p.ok?'':' disabled')+'>'+(p.ok?'Add to cart':'Sold out')+'</button></div>';
+  '<div class="sticky"><div><b>'+esc(p.name)+'</b><span>'+money(p.price)+'</span></div><button id="add2"'+(p.ok?'':' disabled')+'>'+(p.ok?'Add to cart':'Sold out')+'</button></div>'+
+  '<section class="rel"><h3>You may also like</h3><div class="grid">'+P.filter(function(x){return String(x.id)!==String(p.id)}).slice(0,3).map(card).join('')+'</div></section>';
  var ch=$('ch');p.opts.forEach(function(o){var b=document.createElement('button');b.textContent=o;if(o===sel)b.className='on';
   b.onclick=function(){sel=o;Array.prototype.forEach.call(ch.children,function(x){x.className=x===b?'on':''});beep(520,0)};ch.appendChild(b)});
  Array.prototype.forEach.call(A.querySelectorAll('.thumbs button'),function(t){t.onclick=function(){
