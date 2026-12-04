@@ -116,7 +116,7 @@ function applyRows(rows){
 function boot(){
  document.documentElement.style.setProperty('--a',S.accent);
  document.title=S.name;$('name').textContent=S.name;$('dn').textContent=S.name;
- $('foot').textContent='© '+S.name+' · '+S.tagline;
+ $('foot').textContent='© '+S.name+' · '+S.tagline+' · '+(window.ELORA_BUILD||'');
  if($('dtag'))$('dtag').textContent=S.tagline;
  if($('dclose'))$('dclose').onclick=function(){$('drawer').hidden=true};
  if(S.instagram){$('ig').hidden=false;$('ig').href=S.instagram}
@@ -269,7 +269,8 @@ $('menuBtn').onclick=function(){$('drawer').hidden=false};
 $('drawer').onclick=function(e){if(e.target.id==='drawer')$('drawer').hidden=true};
 $('searchBtn').onclick=function(){var b=$('sbar');b.hidden=!b.hidden;if(!b.hidden)$('q').focus()};
 $('q').oninput=function(){clearTimeout(tm);tm=setTimeout(function(){if(location.hash&&location.hash!=='#/')location.hash='#/';home()},180)};
-window.addEventListener('hashchange',route);
+A.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a.card'):null;if(!a)return;var h=a.getAttribute('href');if(!h||h.charAt(0)!=='#')return;e.preventDefault();if(location.hash===h)route();else location.hash=h});
+window.addEventListener('hashchange',route);window.addEventListener('popstate',route);
 window.STORE=S;window.__elora={P:function(){return P},S:function(){return S},cart:function(){return cart}};
 S=Object.assign({},DEF,D);
 load();
