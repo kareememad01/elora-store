@@ -301,3 +301,18 @@ footer p{font-family:var(--sans);font-size:10.5px;letter-spacing:.2em;text-trans
 .offer .otx small{display:block;font:400 11px/1.4 var(--sans);color:#8a5b5b;margin-top:2px}
 .rel{margin:30px 0 6px}
 .rel h3{margin-bottom:10px}
+/* iOS Safari compatibility */
+.slide.d .box{-webkit-backdrop-filter:blur(6px)}
+.hero{height:min(78vh,560px)}
+@supports (height:100svh){.hero{height:min(78svh,560px)}}
+#sbar input,.f input,.f textarea,.f select{font-size:16px;-webkit-appearance:none;appearance:none;border-radius:8px}
+.f select{-webkit-appearance:none}
+button,.btn,.main{-webkit-appearance:none;touch-action:manipulation}
+a,button{touch-action:manipulation}
+header{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+body.onprod{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+body.onprod .sticky{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+#wa{bottom:calc(18px + env(safe-area-inset-bottom));right:calc(18px + env(safe-area-inset-right))}
+body.onprod #wa{bottom:calc(86px + env(safe-area-inset-bottom))}
+#toast{bottom:calc(88px + env(safe-area-inset-bottom))}
