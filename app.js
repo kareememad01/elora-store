@@ -150,9 +150,12 @@ function realPatch(){
   {title:'ELORA packaging',img:rimg('offers-packaging.jpg')},{title:'Highlighter',img:rimg('highlighter-jar.jpg')},
   {title:'Blusher shade',img:rimg('shades-blush.jpg')}];
 }
+var OFFIMG=['highlighter-jar.jpg','offers-packaging.jpg'];
 function offersHTML(){if(!offersOn()||!OF.length)return '';
  return '<div class="offers rv"><h3>'+esc(S.offersTitle)+'<span>'+esc(S.offersBadge)+'</span></h3>'+
-  OF.map(function(o){return '<div class="offer"><span class="ic">'+esc(o.icon)+'</span><div><b>'+esc(o.ar)+'</b><small>'+esc(o.en)+'</small></div></div>'}).join('')+'</div>'+'<div class="offimg"><img src="'+rimg('offers-packaging.jpg')+'" alt="ELORA packaging"></div>'}
+  OF.map(function(o,i){return '<div class="offer"><div class="oimg"><img src="'+rimg(OFFIMG[i%OFFIMG.length])+'" alt=""></div>'+
+   '<div class="otx"><span class="ic">'+esc(o.icon)+'</span><div><b>'+esc(o.ar)+'</b><small>'+esc(o.en)+'</small></div></div></div>'}).join('')+
+  '</div>'}
 function offersOn(){return !!S.offersEnabled}
 var REVIEWS=['review-01.jpg','review-02.jpg','review-03.jpg','review-04.jpg','review-05.jpg','review-06.jpg','review-07.jpg','review-08.jpg','review-09.jpg','review-10.jpg','review-11.jpg','review-12.jpg','review-13.jpg','review-14.jpg','review-15.jpg','review-16.jpg'];
 function reviewsHTML(){
