@@ -145,6 +145,7 @@ function realPatch(){
   else if(/highlighter/.test(c))f='highlighter-jar.jpg';
   else if(/blush/.test(c))f='shades-blush.jpg';
   if(f)p.img=rimg(f)});
+ BN.forEach(function(b){if(b.type!=='logo')b.img=rimg('gallery-blush-boxes.jpg')});
  GA=[{title:'Blush boxes',img:rimg('gallery-blush-boxes.jpg')},{title:'Lip gloss collection',img:rimg('banner-glosses.jpg')},
   {title:'ELORA packaging',img:rimg('offers-packaging.jpg')},{title:'Highlighter',img:rimg('highlighter-jar.jpg')},
   {title:'Blusher shade',img:rimg('shades-blush.jpg')}];
