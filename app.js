@@ -47,9 +47,10 @@ function reveal(){var els=A.querySelectorAll('.rv');if(!('IntersectionObserver' 
  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
  els.forEach(function(e,i){e.style.transitionDelay=(Math.min(i,6)*45)+'ms';io.observe(e)})}
 function cellAfter(r,i){return (r._row&&r._row[i]?r._row[i]:'')}
-function ruleText(r){var v=(r.value||'').trim(),extra=[];
- if(r._row){for(var i=11;i<r._row.length;i++){var c=(r._row[i]||'').trim();if(c)extra.push(c)}}
- return (v+' '+extra.join(' ')).trim()}
+function ruleText(r){var out=(r.value||'').trim();
+ if(r._row){for(var i=11;i<r._row.length;i++){var c=(r._row[i]||'').trim();if(!c)continue;
+  out+=(/^(buy|gift|ship|total|min|off|discount)\s*:/i.test(c)?' ':',')+c}}
+ return out.trim()}
 function emo(v,dflt){v=String(v||'').trim();if(!v)return dflt;
  if(/[\u3000-\u9fff\uff00-\uffef]/.test(v)||v.length>8)return dflt;return v}
 function parseRule(v){
