@@ -260,7 +260,7 @@ function route(){clearInterval(tm);$('drawer').hidden=true;document.body.classLi
  if(a!=='')window.scrollTo(0,0)}
 function load(){var url=S.sheetCsvUrl||(D.sheetCsvUrl||'');
  var first=url?fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}):Promise.reject();
- first.catch(function(){return fetch('products.csv',{cache:'no-store'}).then(function(r){return r.text()})})
+ first.catch(function(){var fb=D.sheetCsvFallbackUrl;if(!fb)throw 0;return fetch(fb,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(t.indexOf('type')<0)throw 0;return t})}).catch(function(){return fetch('products.csv',{cache:'no-store'}).then(function(r){return r.text()})})
  .then(function(txt){return applyRows(parseCSV(txt))}).then(realPatch).then(function(){boot();save()})
  .catch(function(){A.innerHTML='<p class="empty">Could not load products. Please refresh the page.</p>'})}
 $('menuBtn').onclick=function(){$('drawer').hidden=false};
