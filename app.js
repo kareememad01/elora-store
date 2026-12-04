@@ -141,7 +141,7 @@ function shadesHTML(){return '<section class="shades"><h3>Shades</h3><div class=
  '</div></section>'}
 function realPatch(){
  P.forEach(function(p){var c=(p.category||'').toLowerCase(),n=(p.name||'').toLowerCase(),f='';
-  if(/gloss/.test(c))f='shades-gloss.jpg';
+  if(/gloss/.test(c))f='banner-glosses.jpg';
   else if(/highlighter/.test(c))f='highlighter-jar.jpg';
   else if(/blush/.test(c))f='shades-blush.jpg';
   if(f)p.img=rimg(f)});
